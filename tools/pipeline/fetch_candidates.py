@@ -3,7 +3,7 @@
 Queries free scholarly APIs for the window (PubMed, Europe PMC, OpenAlex, bioRxiv, arXiv incl. filtered cs.CV/eess.AS,
 EcoEvoRxiv, Crossref ecology/methods journals, Zenodo datasets), dedupes against the archive/shortlist/sent-log, scores cheaply
 (keyword weights by brief priority, data modality video>acoustic>other, lab-corner researchers, venue, TF-IDF similarity
-to the archive, learned preferences) and writes out/<end>/candidates.json, candidates.md, reviews.json, pool.jsonl, stats.json.
+to the archive, learned preferences) and writes runs/<end>/candidates.json, candidates.md, reviews.json, pool.jsonl, stats.json.
 
 Usage: python3 fetch_candidates.py --start 2026-10-19 --end 2026-10-25 [--sources pubmed,europepmc,...] [--top 60]
 """
@@ -282,7 +282,7 @@ def main():
     cfg = json.load(open(a.queries, encoding="utf-8")); compile_cfg(cfg)
     top_n = a.top or cfg["scoring"]["top_n"]
     want = [s.strip() for s in a.sources.split(",") if s.strip()]
-    outdir = a.out or os.path.join(HERE, "out", str(end)); os.makedirs(outdir, exist_ok=True)
+    outdir = a.out or os.path.join(HERE, "runs", str(end)); os.makedirs(outdir, exist_ok=True)   # runs/, not out/: the box wipes folders named out/
     t0 = time.time()
     stats = {"window": [str(start), str(end)], "generated": dt.datetime.now().isoformat(timespec="seconds"), "sources": {}, "failures": {}}
     bulk = cfg["bulk_sources"]

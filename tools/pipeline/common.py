@@ -4,7 +4,7 @@ import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NEWS = os.path.dirname(HERE)
-MAILTO = os.environ.get("LDD_MAILTO", "pk-neuro-digest+deepdive@mail.grokbot.com")  # Deep Dive inbox: polite-pool contact for Crossref/OpenAlex/NCBI. Never the unsuffixed address.
+MAILTO = os.environ.get("LDD_MAILTO", "<BOT_INBOX_ALIAS>")  # Deep Dive inbox: polite-pool contact for Crossref/OpenAlex/NCBI. Never the unsuffixed address.
 UA = f"ldd-pipeline/0.2 (Literature Deep Dive; mailto:{MAILTO})"
 
 _session = None

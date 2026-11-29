@@ -9,7 +9,7 @@ Not used (see README): Altmetric (key required since Nov 2025), Crossref Event D
 Reddit (blocks the box; OAuth needed), X (use the agent's own X tool instead).
 
 Usage: python3 chatter.py --date 2026-10-25 [--top 40] [--discover] [--start 2026-10-19]
-Reads out/<date>/candidates.json; writes out/<date>/chatter.json and chatter.md."""
+Reads runs/<date>/candidates.json; writes runs/<date>/chatter.json and chatter.md (falls back to a legacy out/<date>/ if only that exists)."""
 import argparse, json, os, re, sys, time, datetime as dt
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -153,12 +153,14 @@ def discover(since, errors, queries=("ecology", "coral reef", "bioacoustics", "c
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--date", required=True, help="out/<date>/ folder (window end)")
+    ap.add_argument("--date", required=True, help="runs/<date>/ folder (window end)")
     ap.add_argument("--top", type=int, default=40, help="how many top candidates to check (plus all reviews)")
     ap.add_argument("--start", help="window start for --discover (default: date-6)")
     ap.add_argument("--discover", action="store_true")
     a = ap.parse_args()
-    od = os.path.join(HERE, "out", a.date)
+    od = os.path.join(HERE, "runs", a.date)   # runs/, not out/: the box wipes folders named out/
+    if not os.path.exists(os.path.join(od, "candidates.json")) and os.path.exists(os.path.join(HERE, "out", a.date, "candidates.json")):
+        od = os.path.join(HERE, "out", a.date)   # legacy location
     d = json.load(open(os.path.join(od, "candidates.json"), encoding="utf-8"))
     since = a.start or str(dt.date.fromisoformat(a.date) - dt.timedelta(days=6))
     items = [dict(c, _kind="primary") for c in d["candidates"][:a.top]] + [dict(c, _kind="review") for c in d["reviews"]]

@@ -6,24 +6,24 @@
  "acoustic_terms": "(\"passive acoustic\" OR bioacoustic OR bioacoustics OR soundscape OR soundscapes OR ecoacoustic OR ecoacoustics OR hydrophone OR \"acoustic monitoring\" OR \"acoustic indices\" OR \"animal vocalization\" OR \"animal vocalisation\")",
  "reef_terms": "(\"coral reef\" OR \"coral reefs\" OR coral OR corals)",
  "named_researchers": {
-  "_note": "Lab corner + supervisors from brief.md (QMUL: Ian McFadden, Iran Roman; Amy's own work as Aimee du Luart). Matched against every record's author list; PubMed [fau] / Europe PMC AUTH queries too. 'strict' = require the full first name. 'weight_override' lets wider-field names count less. Add wider-field names Amy wants tracked here.",
+  "_note": "Lab corner + supervisors from brief.md (QMUL: <SUPERVISOR_1>, <SUPERVISOR_2>; Amy's own work as Aimee du Luart). Matched against every record's author list; PubMed [fau] / Europe PMC AUTH queries too. 'strict' = require the full first name. 'weight_override' lets wider-field names count less. Add wider-field names Amy wants tracked here.",
   "weight": 5.0,
   "lab_corner_names": [
-   "Ian McFadden",
-   "Iran Roman",
+   "<SUPERVISOR_1>",
+   "<SUPERVISOR_2>",
    "Aimee du Luart"
   ],
   "people": [
    {
-    "name": "Ian McFadden",
-    "surname": "McFadden",
-    "first": "Ian",
+    "name": "<SUPERVISOR_1>",
+    "surname": "<SUPERVISOR_1_SURNAME>",
+    "first": "<SUPERVISOR_1_FIRST>",
     "strict": true
    },
    {
-    "name": "Iran Roman",
-    "surname": "Roman",
-    "first": "Iran",
+    "name": "<SUPERVISOR_2>",
+    "surname": "<SUPERVISOR_2_SURNAME>",
+    "first": "<SUPERVISOR_2_FIRST>",
     "strict": true
    },
    {
@@ -579,7 +579,7 @@
    "name": "own_lab",
    "weight": 6,
    "openalex": false,
-   "_why": "Lab corner retrieval: QMUL ecology/AI papers (lab corner still only for McFadden / Roman / du Luart, and only when key)",
+   "_why": "Lab corner retrieval: QMUL ecology/AI papers (lab corner still only for <SUPERVISOR_1> / <SUPERVISOR_2> / du Luart, and only when key)",
    "pubmed": "\"Queen Mary University of London\"[ad] AND (ecology OR ecological OR coral OR reef OR bioacoustic* OR \"machine learning\" OR \"deep learning\" OR \"species interaction*\" OR wildlife)",
    "europepmc": "AFF:\"Queen Mary University of London\" AND (ecology OR ecological OR coral OR reef OR bioacoustic OR \"machine learning\" OR \"deep learning\" OR \"species interaction\" OR wildlife)",
    "keywords": [

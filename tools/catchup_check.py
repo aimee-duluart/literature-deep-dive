@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Never-repeat check for Catch-up picks (ported from Patrick's 4-5 Nov 2026 Catch-up rule, retuned for Amy).
 Checks each candidate DOI or title against catchup-log.jsonl, archive/items.jsonl, archive/shortlist.jsonl and sent-log.md.
-Usage: python3 build/catchup_check.py 10.1073/pnas.1719367115 "Some paper title" ...   (exit 1 if any is already used)"""
+Usage: python3 buildtools/catchup_check.py 10.1073/pnas.1719367115 "Some paper title" ...   (exit 1 if any is already used)"""
 import json, re, sys, html, os
 ROOT = "/workspace/amy-digest"
 def norm(t): return re.sub(r"[^a-z0-9]", "", html.unescape(t or "").lower())
