@@ -2,7 +2,7 @@
 
 **What this is.** This guide rebuilds, end to end, the weekly *Literature Deep Dive* newsletter and its searchable archive site. The newsletter is a light, ocean-themed science digest on ML/computer vision for species interactions, bioacoustics and coral reefs, written by a persona called **Nudibranchi** for a PhD reader addressed as **"Mermaid Queen"**. An agent or person with no prior context, on any platform, should be able to rebuild the pipeline from this file plus the scripts in [`tools/`](../tools/).
 
-- **Written:** 29 Nov 2026, from the live files on the Grok Bot box (`/workspace/amy-digest`), after Issue 005 (23 Nov 2026).
+- **Written:** 29 Nov 2026, from the live files on the Grok Bot box (`/workspace/amy-digest`), after Issue 005 (23 Nov 2026). **Updated 6 Dec 2026** (after Issue 006, process sync to upstream `fbc7b7c`): Datasets, tools and code always included; `content_template.py` (writes to `/tmp`) and a render overwrite guard; `build_records.py` (one idempotent bookkeeping run); `email_body.py` + `email_body_template.txt`; a section-name drift check; new failure modes; proposed routine prompt edits (Appendix A.5).
 - **Live site:** https://aimee-duluart.github.io/literature-deep-dive/ (repo `aimee-duluart/literature-deep-dive`, branch `main`).
 - **Companion docs:** [`docs/PROCESS.md`](PROCESS.md) is the operating procedure. The private `brief.md` on the box is the editorial authority; this guide quotes every rule from it that matters.
 - **Privacy:** the repo is public, so personal email addresses, supervisor names and box-specific ids are replaced with placeholders throughout this file and the published script copies, including inside the verbatim routine prompts. The placeholders are `<READER_EMAIL>`, `<BOT_INBOX_ALIAS>`, `<OTHER_DIGEST_INBOX>`, `<SUPERVISOR_1>`, `<SUPERVISOR_2>`, `<BOT_ATTACHMENTS_DIR>` and `<GITHUB_TOKEN>`. No tokens or secrets appear anywhere in the repo.
@@ -30,7 +30,7 @@
 18. Mapping Grok Bot features to generic equivalents
 19. Troubleshooting
 20. Compatibility note: `build/` became `buildtools/`
-- Appendix A: the four routine prompts, verbatim (placeholders substituted)
+- Appendix A: the four routine prompts, verbatim (placeholders substituted), plus A.5: pending prompt edits from the 6 Dec 2026 sync
 - Appendix B: minimal generic scheduler and mailer sketch
 
 ---
@@ -48,7 +48,7 @@ Use this to stand the system up from scratch on a new machine or platform.
 - [ ] **Publishing credential:** a fine-grained GitHub PAT that can write Contents on this one repo only, held in the environment as `AMY_GITHUB_TOKEN`. It is never printed, echoed or written to disk. Never use some other account's ambient `gh` login.
 - [ ] **Mail:** a sending mailbox (`<BOT_INBOX_ALIAS>`) that can send HTML attachments to `<READER_EMAIL>`, and an inbound trigger on replies from `<READER_EMAIL>` (§12, §14, §18).
 - [ ] **Scheduler:** weekly issue on Mondays at 07:00 Europe/London, send retries hourly 08:00–12:00 on Mondays, process sync on Sundays at 18:00, plus the email-triggered request handler (§13–§15, Appendix A).
-- [ ] **Dry run:** re-render Issue 005 and confirm it is byte-identical to the published `issues/005.html` (§19, "Prove the toolchain"). Then run `check_issue.py` on it (it must print OK) and `build_archive_site.py` (it must report `0 new`).
+- [ ] **Dry run:** re-render Issue 005 and confirm it is byte-identical to the published `issues/005.html` (§19, "Prove the toolchain"). Then run `check_issue.py` on it (it must print OK) and `build_archive_site.py` (it must report `0 new`). Also render the template, which writes only to `/tmp`: `python3 buildtools/render.py buildtools/content_template.py && python3 buildtools/check_issue.py /tmp/ldd-template-test/*` (all OK), and `python3 buildtools/build_records.py issue-006 2026-11-30 --note x` (a dry run that must report `0 new` everywhere).
 - [ ] **Test-send** one email and ask the reader to check their junk folder, because institutional Outlook (QMUL) has junked bot mail before.
 
 ---
@@ -74,15 +74,17 @@ Use this to stand the system up from scratch on a new machine or platform.
                  ▼
    issue-<nnn>/content.py ──render.py──► issue-<nnn>.html (full web) / -compact.html (email ≤80 KB) / .txt
                  │                                   │
-                 │ check_issue.py (gate)             ▼
-                 ▼                          ab/<Sunday>/provenance.json (found_by A/B/AB counts)
-   archive_items.py --write ──► archive/items.jsonl + catchup-log.jsonl
+                 │ check_issue.py (gate)
+                 ▼
+   build_records.py --write ──► archive/items.jsonl (deduped) + ab/<Sunday>/provenance.json
+                 │                + catchup-log.jsonl + sent-log.md block ("email NOT yet sent")
+                 │  email_body.py ──► issue-<nnn>/email-body.txt (subject + plain-text body, every week)
                  ▼
    site/issues/<nnn>.html + site/index.html line ──build_archive_site.py──► site/archive/items.json + item pages
                  ▼
    publish.sh (main only, token from env) ──► GitHub Pages (public, noindex)
                  ▼
-   email: <BOT_INBOX_ALIAS> → <READER_EMAIL>, plain-text body + full HTML attached ──► sent-log.md
+   email: <BOT_INBOX_ALIAS> → <READER_EMAIL>, email-body.txt + full HTML attached ──► build_records.py --set-status (SENT)
                  │  (if no send tool: email-body.txt + hourly retries 08–12, then a human-approved draft)
                  ▼
    reader replies / archive mailto buttons ──email routine──► shortlist / archive / preferences / brief
@@ -104,7 +106,7 @@ Use this to stand the system up from scratch on a new machine or platform.
 
 | What | Where | Live value on the box / placeholder here |
 |---|---|---|
-| Root folder | `buildtools/config.py` `ROOT`; `buildtools/catchup_check.py` `ROOT`; `buildtools/archive_items.py` `ROOT`; `buildtools/build_archive_site.py` `ROOT`; `buildtools/publish.sh` (`cd <ROOT>/site`); the `sys.path.insert` line and `D = ...` in each `issue-<nnn>/content.py` | `/workspace/amy-digest` |
+| Root folder | `buildtools/config.py` `ROOT`; `buildtools/catchup_check.py` `ROOT`; `buildtools/archive_items.py` `ROOT`; `buildtools/build_archive_site.py` `ROOT`; `buildtools/email_body.py` `ATTACH_DIR`; `buildtools/content_template.py` (`sys.path` line); `buildtools/publish.sh` (`cd <ROOT>/site`); the `sys.path.insert` line and `D = ...` in each `issue-<nnn>/content.py` | `/workspace/amy-digest` |
 | Site URL | `buildtools/config.py` `SITE` | `https://aimee-duluart.github.io/literature-deep-dive` |
 | Sender alias | `buildtools/config.py` `MAIL`; `buildtools/check_issue.py` `MAIL`; `buildtools/publish.sh` commit e-mail; `pipeline/common.py` `MAILTO` (or env `LDD_MAILTO`); `site/archive/index.html`, `search.html`, `shortlist.html` `const MAIL=` | `<BOT_INBOX_ALIAS>` (a `+deepdive` sub-address of the bot's single inbox) |
 | Reader address | `buildtools/config.py` `RECIPIENT` (used in the sign-off "Replies from …"); `buildtools/check_issue.py` `OK_TEXT` | `<READER_EMAIL>` |
@@ -138,15 +140,17 @@ HANDOVER.md              history of the setup and of rebuilds                   
 docs/PROCESS.md          operating procedure (published copy: site/docs/PROCESS.md)
 docs/REBUILD.md          this guide (published copy: site/docs/REBUILD.md)
 docs-src/routines-verbatim.md   the 4 routine prompts exactly as scheduled (real addresses)           [private]
+docs-src/routines-proposed-2026-12-06.md   pending prompt edits from the 6 Dec sync (Appendix A.5)  [private]
 pipeline/                common.py sources.py queries.json fetch_candidates.py chatter.py README.md
 pipeline/runs/<Sunday>/  candidates.json|md reviews.json pool.jsonl dropped.tsv stats.json chatter.json|md  (scratch)
 buildtools/              config.py house_style.py section_icons.py render.py check_issue.py catchup_check.py
                          archive_items.py build_archive_site.py publish.sh meta.py
+                         content_template.py build_records.py email_body.py email_body_template.txt   (added 6 Dec 2026)
 archive/items.jsonl      every published item (source of truth for the archive)
 archive/shortlist.jsonl  reader's shortlist (verified, not yet in an issue)
 ab/<Sunday>/provenance.json     A/B/AB provenance for that week's issue
 issue-<nnn>/             content.py, research/{meta.py,meta.json,meta.out}, issue-<nnn>.html,
-                         issue-<nnn>-compact.html, issue-<nnn>.txt, email-body.txt (only when a send failed)
+                         issue-<nnn>-compact.html, issue-<nnn>.txt, email-body.txt (every week since Issue 007; before that only when a send failed)
 site/                    git clone of aimee-duluart/literature-deep-dive (GitHub Pages, main)
   index.html             landing page; issue list below <!-- ISSUES (newest first) -->
   issues/<nnn>.html      full web copy of each issue (= issue-<nnn>/issue-<nnn>.html)
@@ -189,7 +193,7 @@ mkdir -p issue-NNN/research && cp buildtools/meta.py issue-NNN/research/ && cd i
 python3 meta.py 10.1111/1365-2656.70405 arXiv:2611.11644 ... > meta.out   # merges into meta.json (Crossref / arXiv)
 cd ../..
 ```
-Write `ab/SUN/provenance.json` (schema §7.4), with `found_by` set to `A`, `B` or `AB` for every weekly item.
+Record `found_by` (`A`, `B` or `AB`) in every weekly item's `arch` dict in `content.py`; `build_records.py` (step 6) turns these into `ab/SUN/provenance.json` (schema §7.4) and the archive rows, so provenance is never hand-written any more.
 
 **Step 3b. Catch-up picks.** Choose exactly 5 must-read papers from roughly the last 10 years (rules in §8.5). Check every candidate:
 ```bash
@@ -199,12 +203,13 @@ Verify each pick, then write SINCE THEN / READING LEVEL / CODE/DATA for it. Catc
 
 **Step 4. Write and render the issue.**
 ```bash
-mkdir -p issue-NNN && cp issue-005/content.py issue-NNN/content.py
-# edit: NUM, SUBJECT, KICKER, TOPRIGHT, PREHEADER, D = "<ROOT>/issue-NNN/", OUT_* names, INTRO, SECTIONS, DISCLAIMER date, IMPRINT
+mkdir -p issue-NNN && cp issue-006/content.py issue-NNN/content.py      # newest issue; or buildtools/content_template.py
+# edit FIRST: NUM, D = "<ROOT>/issue-NNN/", OUT_* names; then SUBJECT, KICKER, TOPRIGHT, PREHEADER, INTRO, SECTIONS,
+#             EMAIL_HIGHLIGHTS (one paragraph for the email), DISCLAIMER date, IMPRINT
 python3 buildtools/render.py issue-NNN/content.py
 # → issue-NNN/issue-NNN.html (full web), issue-NNN-compact.html (email), issue-NNN.txt (plain text)
 ```
-Fix `D`/`OUT_*` **before** rendering, or you will overwrite the template issue's real outputs. Keep the weekly part lean so the compact copy stays under 80 KB (a ~20-minute read).
+Fix `D`/`OUT_*` **before** rendering. Since 6 Dec 2026 `render.py` refuses to write into an `issue-XXX/` folder whose number differs from `NUM`, and `content_template.py` writes only to `/tmp/ldd-template-test/`, so a test can't overwrite a real issue. **Datasets, tools and code is always included** (from Issue 007; `check_issue.py` enforces it): on a quiet week give it one `short` item `Quiet week.` / `Nothing new verified this week.`, because a section with no items is not a section at all. Keep the weekly part lean so the compact copy stays under 80 KB (a ~20-minute read).
 
 **Step 5. Gate.**
 ```bash
@@ -212,12 +217,13 @@ python3 buildtools/check_issue.py issue-NNN/issue-NNN-compact.html issue-NNN/iss
 ```
 Every line must end in `OK` (exit code 0). Fix and re-render until it does.
 
-**Step 6. Archive rows and Catch-up log.**
+**Step 6. Bookkeeping (archive rows, provenance, Catch-up log, sent-log) and the email body.**
 ```bash
-python3 buildtools/archive_items.py issue-NNN YYYY-MM-DD            # dry run: prints rows, writes nothing
-python3 buildtools/archive_items.py issue-NNN YYYY-MM-DD --write    # appends to archive/items.jsonl AND catchup-log.jsonl
+python3 buildtools/build_records.py issue-NNN YYYY-MM-DD --note "B supplied …; A added …; excluded …; chatter …"           # dry run
+python3 buildtools/build_records.py issue-NNN YYYY-MM-DD --note-file ab/SUN/note.txt --write                              # writes
+python3 buildtools/email_body.py issue-NNN                                       # → issue-NNN/email-body.txt (exit 1 if EMAIL_HIGHLIGHTS missing)
 ```
-`--write` already appends the 5 Catch-up lines to `catchup-log.jsonl`, so don't add them by hand as well. Run it **once**, because a second run duplicates every row.
+`YYYY-MM-DD` is the issue date (the Monday). One `--write` run appends the archive rows (deduped by DOI, else title), writes `ab/SUN/provenance.json` in the canonical shape, appends the 5 Catch-up lines to `catchup-log.jsonl` and appends the sent-log block with STATUS `…; email NOT yet sent`. Every step skips what is already there, so a second run adds nothing. It refuses to write while there are warnings (weekly rows without `found_by`, not exactly 5 Catch-up rows, no note) unless you pass `--allow-warnings`. Don't also run `archive_items.py --write` or add catch-up lines by hand. (Before 6 Dec 2026 this step was `archive_items.py --write` plus a hand-written provenance and sent-log block; `archive_items.py --write` still works and now dedupes too.)
 
 **Step 7. Publish.**
 ```bash
@@ -234,9 +240,9 @@ Pages usually rebuilds within 1–2 minutes. Don't email until both URLs return 
 **Step 8. Email.**
 - Copy the full HTML to the attachments folder: `cp issue-NNN/issue-NNN.html <BOT_ATTACHMENTS_DIR>/literature-deep-dive-NNN.html`.
 - Check the sent mail and `sent-log.md` first, so the same issue never goes out twice.
-- Send **exactly one** email from `<BOT_INBOX_ALIAS>` to `<READER_EMAIL>` only, with subject `Literature Deep Dive #n: <hook>`, the plain-text body (§12.2) and the HTML attached.
-- Append the edition block to `sent-log.md` with STATUS `email SENT …`.
-- If sending is impossible, follow §13: write `issue-NNN/email-body.txt`, log `published; email NOT yet sent`, and let the retry routine take over.
+- Send **exactly one** email from `<BOT_INBOX_ALIAS>` to `<READER_EMAIL>` only, with the subject and plain-text body exactly as in `issue-NNN/email-body.txt` (§12.2) and the HTML attached.
+- Mark it sent: `python3 buildtools/build_records.py --set-status NNN "published to the web/archive <D Mon YYYY ~HH:MM> GMT, commit <hash> (live 200 verified); email SENT <D Mon YYYY ~HH:MM> GMT from <BOT_INBOX_ALIAS> to <READER_EMAIL>"`.
+- If sending is impossible, follow §13: `email-body.txt` already exists, so set the STATUS to `published …; email NOT yet sent (<reason>; subject and body in issue-NNN/email-body.txt)` with `--set-status`, and let the retry routine take over. Never raise a draft card from the weekly run.
 
 **Step 9. Brief change log.** Add a dated line only if the brief itself changed.
 
@@ -244,6 +250,7 @@ Pages usually rebuilds within 1–2 minutes. Don't email until both URLs return 
 - the issue number and live link
 - a one-line summary of the highlights
 - the item count and the A-only / B-only / both counts
+- sections left out this week and why (e.g. "no Lab corner: nothing new from the lab"), and any earlier issue still marked NOT yet sent
 - whether the email went out (if not: "will retry hourly until noon") and a reminder to check junk
 
 Mention usage only if the run used about twice the baseline or more. In the **first issue of each month**, ask for 2–3 essential papers for Catch-up and log them in `catchup-log.jsonl` with `"known": true`. If the build, check or publish fails, report what failed and send nothing partial.
@@ -351,7 +358,8 @@ All tunables: query groups (name, weight, PubMed/EPMC/OpenAlex query strings, ke
 - **Compact email copy:** identical, except the explainer becomes a two-sentence teaser plus a link to `#sNN` in the web issue, and Catch-up becomes one linked line per paper (title, byline, reading level) plus a pointer to `#catchup`. This keeps it under 80 KB.
 - **Plain text:** wrapped at 78 columns. Section headings are upper-case and numbered, the Catch-up heading reads `CATCH-UP`, `extra` rows render as `Label: text`, and links appear as `Links: text <url>`.
 - **Markup in content strings:** `[[text|url]]` becomes a link. Strings go into the HTML raw, so write a literal `&` as `&amp;` (except in `TAGLINE`, `PREHEADER` and `DISCLAIMER`, which `render.py` escapes itself).
-- **Verified:** it reproduces Issue 004 and Issue 005 byte for byte from their `content.py` (re-checked 29 Nov 2026 for 005).
+- **Verified:** it reproduces Issue 004 and Issue 005 byte for byte from their `content.py` (re-checked 29 Nov 2026 for 005, and 6 Dec 2026 for 006 after the guard was added).
+- **Overwrite guard (6 Dec 2026):** before writing, it refuses (exit 1) if any `OUT_*` path contains `/issue-XXX/` with `XXX` ≠ `NUM`, and it creates missing output folders (so `/tmp/ldd-template-test/` just works).
 
 ### 6.10 `buildtools/check_issue.py`
 The pre-send gate; full rules in §11.
@@ -381,7 +389,7 @@ The pre-send gate; full rules in §11.
   - `summary` is the first 2 sentences of `body[0]` or `text` (Catch-up keeps the whole of `body[0]`)
   - every remaining `arch` key is merged into the row (`realms`, `modalities`, `tasks`, `study_type`, `taxa`, `found_by`, `relevance`, …)
 - **Catch-up rows** also get `catchup: true`, `since_then`, `reading_level`, `code_data` (only if present) and `interest_area`, plus a log line built from the 4-digit year tag.
-- **`--write`:** appends to `archive/items.jsonl` **and** `catchup-log.jsonl`.
+- **`--write`:** appends to `archive/items.jsonl` **and** `catchup-log.jsonl`, skipping rows already present by DOI, else normalised title (since 6 Dec 2026). The weekly run uses `build_records.py` instead, which calls `main()` here with `write=False`.
 
 ### 6.14 `buildtools/build_archive_site.py`
 - **Usage:** `python3 buildtools/build_archive_site.py`. It takes no flags and is incremental.
@@ -413,6 +421,25 @@ The pre-send gate; full rules in §11.
   - print the new commit
 - **Never** force-pushes and never touches any other branch (especially `user-state`).
 - **Fails (set -e)** when there is nothing to commit.
+
+### 6.16 `buildtools/build_records.py` (added 6 Dec 2026)
+Ported from upstream's `build_records_template.py` (upstream fills in rows by hand; here they come from `content.py` via `archive_items.py`, and every step is idempotent).
+- **Usage:** `python3 buildtools/build_records.py issue-NNN YYYY-MM-DD (--note "…" | --note-file f) [--write] [--force-provenance] [--allow-warnings]`, and `python3 buildtools/build_records.py --set-status NNN "<status text>"`.
+- **Dates:** `YYYY-MM-DD` is the issue date (Monday); coverage = the Monday–Sunday before it; provenance goes to `ab/<that Sunday>/`.
+- **Steps:** (1) archive rows appended to `archive/items.jsonl`, deduped by DOI, else normalised title; (2) `ab/<Sunday>/provenance.json` in the canonical shape (§7.4) from each weekly row's `found_by`, Catch-up counted only in `counts.catchup`; an existing file is kept unless `--force-provenance`; (3) Catch-up lines appended to `catchup-log.jsonl` (skips logged DOIs/titles); (4) a sent-log block `## Issue NNN · D Mon YYYY · STATUS: built …; web <url> (publish pending); email NOT yet sent` plus one `- [NNN|A/B/AB]` line per weekly item and `- [NNN|CU]` per Catch-up paper, skipped if a block for that issue exists.
+- **Warnings** (block `--write` unless `--allow-warnings`): weekly rows without `found_by`, Catch-up ≠ 5 rows, empty note.
+- **`--set-status`** rewrites the text after `STATUS: ` on the `## Issue NNN · … · STATUS:` header (first match only). Use it after the send (SENT), after a failed send (NOT yet sent, with reason) and after a retry succeeds.
+- **Why no SEND PENDING:** upstream marks `SEND PENDING` because its email waits for a human to press a draft card. This digest sends automatically, so the block starts as `email NOT yet sent`, which is the phrase the retry routine already looks for.
+- **Verified 6 Dec 2026:** a dry run on Issue 006 reports 0 new rows, 0 new catch-up lines, an existing block, and counts identical to the hand-written `ab/2026-11-29/provenance.json` (7 A / 12 B / 6 AB / 5 Catch-up).
+
+### 6.17 `buildtools/email_body.py` and `email_body_template.txt` (added 6 Dec 2026)
+- **Usage:** `python3 buildtools/email_body.py issue-NNN [--coverage "30 Nov–6 Dec 2026"] [--highlights-file f] [--stdout]`.
+- **Writes** `issue-NNN/email-body.txt`: `From:`/`To:`/`Attachment:`/`Subject:` header lines, then the body in the fixed layout of §12.2 (the template file shows it with placeholders). Subject comes from `SUBJECT`, coverage from `TOPRIGHT` + the year in `KICKER`, the section list from `SECTIONS` (emoji + short name; "Wider field: big papers" → "Wider field", "Conferences, workshops, events and training" → "Conferences and training").
+- **Hand-written part:** only the highlights paragraph, from `EMAIL_HIGHLIGHTS` in `content.py` or `--highlights-file`. Without it the file gets `<HIGHLIGHTS>` and the script exits 1.
+- **Verified 6 Dec 2026:** with Issue 006's highlights paragraph it reproduces `issue-006/email-body.txt` exactly.
+
+### 6.18 `buildtools/content_template.py` (added 6 Dec 2026)
+A complete, renderable `content.py` with every section in canonical order, example `main`/`short`/`explainer`/Catch-up items, `QUIET` placeholder lines for Datasets, tools and code, Conferences and Funding, and `SECTIONS = [s for s in SECTIONS if s["items"]]` so unused sections drop out. `NUM = "NNN"` and `D = "/tmp/ldd-template-test/"` on purpose, so testing it can never overwrite a real issue (upstream's 29 Nov fix after an executor rebuilt a real issue over itself). Test: `python3 buildtools/render.py buildtools/content_template.py && python3 buildtools/check_issue.py /tmp/ldd-template-test/*`.
 
 ---
 
@@ -518,7 +545,7 @@ Each row = the items.jsonl row plus the derived fields. Real example (Issue 005,
 ```
 
 ### 7.4 `ab/<Sunday>/provenance.json`
-Real example (`ab/2026-11-22/provenance.json`, items and note truncated). The duplicate `A`/`B`/`AB`/`total` and `date`/`window` keys are legacy aliases that are still written:
+**Canonical shape (from Issue 007, written by `build_records.py`):** `{"issue", "issue_date", "coverage", "counts": {"total_weekly", "A_only", "B_only", "both", "catchup"}, "note", "items": [{"section", "title", "doi", "url", "found_by"}]}`. When reading older weeks, compute counts from `items` (the key set drifted, as upstream's did). Real example (`ab/2026-11-22/provenance.json`, items and note truncated). The duplicate `A`/`B`/`AB`/`total` and `date`/`window` keys are legacy aliases written by hand until Issue 006 and no longer written:
 ```json
 {"issue": "005", "issue_date": "2026-11-23", "coverage": "2026-11-16 to 2026-11-22", "date": "2026-11-22", "window": ["2026-11-16", "2026-11-22"],
  "counts": {"total_weekly": 24, "A_only": 8, "B_only": 15, "both": 1, "catchup": 5, "A": 8, "B": 15, "AB": 1, "total": 24},
@@ -556,7 +583,7 @@ One header per edition, then one line per item: `- [NNN] Title — URL — date`
   - `published; email NOT yet sent (…)`
 - **When a send succeeds later** (retry or human-approved draft), edit the STATUS on that header to `email SENT <date ~time GMT> …`.
 
-### 7.7 `issue-NNN/email-body.txt` (written only when a send failed)
+### 7.7 `issue-NNN/email-body.txt` (written every week by `email_body.py` from Issue 007; before that only when a send failed)
 ```text
 From: <BOT_INBOX_ALIAS>
 To: <READER_EMAIL>
@@ -660,13 +687,17 @@ Both are currently empty (`[]`). A shortlist row uses the same fields as an item
    - 🌱 Restoration and nature-based solutions
    - 🌊 Wider field: big papers
 3. 💡 **Weekly ML/CV explainer** (badge "ML/CV 101"): one technique per issue, ideally tied to a paper in that issue.
-4. 💾 **Datasets, tools and code**.
+4. 💾 **Datasets, tools and code**: **always included** (from Issue 007, 6 Dec 2026, ported from upstream's 9 Nov rule). On a quiet week it is one line: "Quiet week. Nothing new verified this week." It is the **home section** for new dataset, benchmark, model/code and software-tool releases, with at most a one-line cross-reference elsewhere; 🧰 Emerging tools keeps studies that apply, evaluate or review tools. Exceptions: a tool may be the headline act if it is the week's biggest item, and Catch-up papers that are tools stay in Catch-up. Archive these rows with `item_type` `dataset` or `tool` where it fits.
 5. 🧐 **Critiques and nulls**.
 6. 🏛️ **Policy and ocean news**: short pointers.
 7. 🎟️ **Conferences, workshops, events and training**, with verified dates and deadlines.
 8. 💰 **Funding radar**: grants, travel and small research grants for a UK 2nd-year PhD, plus early-career fellowships to plan for. Mainly UK/EU, with notable US/Australia ones. Say when something is unverified.
 9. **Lab corner** (only when something very key comes out of her lab, `<SUPERVISOR_1>` / `<SUPERVISOR_2>`, or her own work). The brief styles it 🐚 `#ad3d66`; the code currently renders it as 🔬 `#0f6b5a`.
 10. 🐢 **Catch-up: ALWAYS the last section** (from Issue 004 on).
+
+**Section titles are fixed strings.** The archive tabs, relevance and `#sNN` links key on the exact `section` text, so use the titles above exactly (they are the keys of `section_icons.py` and the archive `SECTIONS` arrays; `check_issue.py` fails any section without an archive tab).
+
+**Rule of thumb for length (from upstream):** about 6–8 full `main` write-ups for the week's best items and `short` items for the rest; reminders of deadlines listed in an earlier issue are labelled "Reminder (not new)."
 
 **Item format:**
 - **Tags:** PREPRINT / PEER REVIEWED, plus a study type and an optional ICYMI.
@@ -816,6 +847,8 @@ The upstream digest's "Best reviews of the week" section, its EEG-section rules 
    - full copy: exactly 5 `SINCE THEN` after it
    - compact copy: exactly 5 `&bull; <a` lines in the Catch-up block
    - `.txt`: must contain `CATCH-UP`
+9. **Section-name drift (6 Dec 2026):** every `data-section` title in an HTML copy must appear in `site/archive/index.html`'s `SECTIONS` array (skipped if that file isn't found, e.g. in the published `tools/` copy).
+10. **From Issue 007 on** (`DATASETS_FROM = 7`): HTML must contain `data-section="Datasets, tools and code"` and the `.txt` must contain `DATASETS, TOOLS AND CODE`.
 
 **`catchup_check.py`:** every Catch-up pick must print `ok` (§6.11).
 
@@ -833,7 +866,7 @@ The upstream digest's "Best reviews of the week" section, its EEG-section rules 
 - **Junk:** institutional Outlook may junk the mail, so ask the reader to check junk after every first send or address change.
 
 ### 12.2 Body format
-The body is plain text, because Grok Bot draft cards take basic HTML or plain text only. Real example in §7.7. In order:
+The body is plain text, because Grok Bot draft cards take basic HTML or plain text only. Since 6 Dec 2026 it is generated by `buildtools/email_body.py` into `issue-<nnn>/email-body.txt` every week (skeleton: `buildtools/email_body_template.txt`), and the send and every retry use that file verbatim, so the layout never drifts. Real example in §7.7. In order:
 1. `Hi Mermaid Queen! 🐠`
 2. `Your Literature Deep Dive #<n> is here, covering <window>.` plus a verification sentence
 3. `Read the full issue in your browser: <SITE>/issues/<nnn>.html`
@@ -908,6 +941,7 @@ After any data change, run `build_archive_site.py` and `publish.sh`. Never reply
   - 4 Nov: initial port of the search upgrade.
   - 9 Nov: port to `7b3af31` (Catch-up, extra rows, provenance schema, usage flag, gap check, plain-text email body, Catch-up checks).
   - 29 Nov: marker at `606309c`, with no process changes.
+  - 6 Dec: port to `fbc7b7c` (upstream's 29 Nov porting-guide rewrite): Datasets, tools and code always included + home-section rule; `/tmp` content template + render overwrite guard; `build_records.py` (from upstream's `build_records_template.py`, adapted to auto-send and made idempotent); `email_body.py` + template; section-name drift check; failure modes and chat-note items. Skipped: upstream's draft-card/SEND PENDING hand-off, EEG/Best reviews/Buzz/biorxiv-top rules, `PROCESS_shared.md`, the upstream README (an Amy-specific `README.md` was added to the repo root instead). Routine prompt edits proposed, not applied (no routine tool in the sync run): Appendix A.5.
 
 ---
 
@@ -957,11 +991,11 @@ After any data change, run `build_archive_site.py` and `publish.sh`. Never reply
 | 3 | **Email too big** | Gmail clips at about 102 KB; the draft card rejects the body | compact copy ≤ 80 KB (explainer and Catch-up as pointers), full HTML as attachment, lean weekly items |
 | 4 | **Junk folder** | the reader doesn't see the mail | ask her to check junk; whitelist the sender |
 | 5 | **`&` escaping** | raw `&` in content strings is invalid HTML; Crossref venues can arrive pre-escaped (`Nature Ecology &amp; Evolution` in an Issue 001 row), which the item pages then double-escape to a visible `&amp;` | write `&amp;` in content.py HTML strings (not in TAGLINE/PREHEADER/DISCLAIMER); `html.unescape()` venues from APIs before writing archive rows |
-| 6 | **Template overwrite** | rendering a copied content.py rewrites the previous issue | change `D`/`OUT_*` first |
+| 6 | **Template overwrite** | rendering a copied content.py rewrites the previous issue | change `D`/`OUT_*` first; since 6 Dec `render.py` refuses a folder whose number ≠ `NUM`, and `content_template.py` writes to `/tmp` |
 | 7 | **Unknown section title** | `KeyError` in render.py | add the title to `section_icons.py` (and the archive `SECTIONS` arrays) |
 | 8 | **Issue HTML not yet in `site/issues/`** | `build_archive_site.py` crashes reading anchors | copy `issue-NNN.html` to `site/issues/NNN.html` first |
 | 9 | **Template page missing** | `build_archive_site.py` crashes | it needs `site/archive/item/004-0135.html` as its head/style template; don't delete it |
-| 10 | **Duplicate rows** | items.jsonl and catchup-log rows appear twice | `archive_items.py --write` exactly once; the site dedupes only by `(issue, title)` |
+| 10 | **Duplicate rows** | items.jsonl and catchup-log rows appear twice | fixed 6 Dec: `build_records.py` and `archive_items.py --write` skip rows already present (DOI, else title); the site still dedupes only by `(issue, title)` |
 | 11 | **publish.sh stops** | "origin/main has commits not in local main", or a commit error when nothing changed | `git -C site pull --ff-only` (never force), or skip the publish when nothing changed |
 | 12 | **Crossref 429 / publisher bot checks** | `meta.py` errors; full text unreadable | re-run later or use OpenAlex/Europe PMC; say "abstract only" in the issue |
 | 13 | **API drift** | Bluesky, arXiv or Crossref change | each source is isolated; check `stats.json.failures` and `chatter.json.n_errors` |
@@ -971,7 +1005,12 @@ After any data change, run `build_archive_site.py` and `publish.sh`. Never reply
 | 17 | **Usage limits** | runs are capped by credit | keep issues efficient; mention usage only if a run used about 2× the baseline |
 | 18 | **Lab corner icon mismatch** | the brief says 🐚 `#ad3d66`, the code renders 🔬 `#0f6b5a` | cosmetic; align `section_icons.py` with the brief if desired |
 | 19 | **Sent-log out of date** | the 005 header still says "NOT yet sent" | after any human-approved send, edit the header STATUS |
-| 20 | **Prompt path drift** | routine prompts still name `build/…`, `issue-003/content.py` as the template, and `archive/preferences.md` (the file is `preferences.md`) | read as `buildtools/…`, the latest issue's `content.py` and `preferences.md` |
+| 20 | **Prompt path drift** | routine prompts still name `build/…`, `issue-003/content.py` as the template, and `archive/preferences.md` (the file is `preferences.md`); the 29 Nov compat `build/` copy is **gone** from the box (6 Dec), so `build/…` commands now fail | read as `buildtools/…`, the latest issue's `content.py` and `preferences.md`; paste the prompt edits in Appendix A.5 |
+| 21 | **Section-name drift** (upstream 21.5) | an off-list section title gets no archive tab, relevance boost or anchor | fixed titles (§8.3); `render.py` raises `KeyError` for titles missing from `section_icons.py`; `check_issue.py` fails titles missing from the archive `SECTIONS` array |
+| 22 | **Provenance schema drift** (upstream 21.6) | `counts` keys differ week to week (legacy `A`/`B`/`AB`/`total` aliases) | `build_records.py` writes the canonical shape; compute counts from `items` for old weeks |
+| 23 | **Empty required section** | a section with no items is skipped by the template, so `check_issue.py` reports Datasets missing | give it one `QUIET` line ("Quiet week. Nothing new verified this week.") |
+| 24 | **Publisher bot checks and API hosts** (upstream 21.8) | Springer/Elsevier/Cell pages time out or show a bot check; bioRxiv PDFs return 429; `public.api.bsky.app` search returns 403; EU Funding & Tenders pages are JS-only | headless Chrome (`--headless=new --dump-dom`) if available, else read the abstract via Crossref/OpenAlex/Europe PMC and say "abstract only"; use the bioRxiv full-text HTML page; try `api.bsky.app` searchPosts; EU F&T topic JSON at `ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/<topic>.json` |
+| 25 | **Thin chatter** (upstream 21.9) | most weeks only a few candidates have Bluesky/HN posts (Issue 006: 4 of 25) | use chatter only as a tie-break and discovery aid; never inflate "buzz" in the issue |
 
 ---
 
@@ -1012,6 +1051,11 @@ After any data change, run `build_archive_site.py` and `publish.sh`. Never reply
 - **Publish refused:** never force-push. Inspect `git -C site log origin/main -3`, run `git -C site pull --ff-only`, re-run the build, then publish.
 - **Pages still 404 after publishing:** wait 1–3 minutes, then check the repo's Actions/Pages status.
 - **The email didn't arrive:** check `sent-log.md`, the bot's sent mail and the reader's junk folder. Re-send only if the sent mail shows nothing, never twice.
+- **`render.py`: "refusing to write …":** `D`/`OUT_*` still point at another issue's folder. Set `NUM` and `D` to the new issue.
+- **`check_issue.py`: "missing 'Datasets, tools and code' section":** add one `QUIET` short item to that section (from Issue 007 it must always be present).
+- **`check_issue.py`: "section title(s) with no archive tab":** use the exact title from §8.3, or (for a genuinely new section) add it to `section_icons.py` and both archive `SECTIONS` arrays.
+- **`build_records.py` refuses to write:** read the WARNING lines (missing `found_by`, Catch-up ≠ 5, no note), fix `content.py` and re-run; re-running is safe.
+- **`email_body.py` exits 1:** add `EMAIL_HIGHLIGHTS = "…"` to `content.py` (or `--highlights-file`) and re-run.
 - **Box refresh happened:** `buildtools/`, `pipeline/`, `issue-*/`, `ab/`, `archive/` and `site/` survive. `pipeline/runs/` should survive too (it is not a wiped name), but treat it as scratch. Re-run the B sweep if needed.
 
 ---
@@ -1033,7 +1077,7 @@ These are copied from `docs-src/routines-verbatim.md`, as exported on 29 Nov 202
 - the operator's unsuffixed inbox → `<OTHER_DIGEST_INBOX>`
 - the lab's supervisor names → `<SUPERVISOR_1>/<SUPERVISOR_2>`
 
-Paths such as `build/…` are left exactly as scheduled at export time. Read them as `buildtools/…` (§20), since the routine owner is updating them.
+Paths such as `build/…` are left exactly as scheduled at export time. Read them as `buildtools/…` (§20), since the routine owner is updating them. **6 Dec 2026:** the process-sync run had no tool to read or edit routines, so A.1–A.4 are still the 29 Nov export (they could not be re-read live), and the edits needed to use the 6 Dec improvements are listed in **A.5** (proposed, not yet applied). Once applied, replace A.1–A.4 with the new live text.
 
 ### A.1 Literature Deep Dive weekly issue
 - id: literature-deep-dive-weekly-issue
@@ -1084,6 +1128,42 @@ Retry for Amy's Monday Literature Deep Dive email (she asked on 9 Nov 2026: if i
 Amy asked (9 Nov 2026) that process updates Patrick uses for his Neurodynamics Digest also get integrated into her Literature Deep Dive. Each run: read /workspace/amy-digest/upstream-sync.json for the last synced commit, then check https://github.com/Pattricksk/neurodynamics-digest (READ-ONLY: never push, comment or edit; use the box's gh login for reads only) and /workspace/newsletter (read-only) for process changes since then: docs/PROCESS.md, pipeline/search sources and scoring, checks, site features. If nothing relevant changed, update the synced hash if needed and stay quiet (no chat message). If something changed, port every relevant improvement to /workspace/amy-digest retuned to Amy's brief (brief.md is authoritative: her interests, light ocean Nudibranchi style, Mermaid Queen, only the <BOT_INBOX_ALIAS> address, no neuroscience/psychedelic content, never mix data, site, mail or routines with Patrick's). Update docs/PROCESS.md and the brief's change log, run build/check_issue.py on the latest issue, rebuild with build/build_archive_site.py and publish with build/publish.sh using AMY_GITHUB_TOKEN only (never printed; never touch the user-state branch), confirm the site returns 200, and update upstream-sync.json. Send no email. Then tell Amy in this chat in two or three plain sentences what was ported and anything skipped, and if a routine prompt (e.g. the weekly issue) needs changing to use it, make that change or say exactly what needs changing.
 
 (Note: the prompts say `archive/preferences.md`, but the file lives at the root as `preferences.md`.)
+
+---
+
+### A.5 Proposed edits from the 6 Dec 2026 sync (pending; not yet live)
+Status: NOT yet applied. The process-sync run on 6 Dec 2026 had no routine-editing tool, so the main bot (or Amy/Patrick in the
+routines panel) must paste these in. Until then the live prompts are the 29 Nov export in routines-verbatim.md, and every
+`build/…` path in them must be read as `buildtools/…` (the box has no build/ folder any more).
+
+#### 1. Literature Deep Dive weekly issue (id literature-deep-dive-weekly-issue): REPLACE THE WHOLE PROMPT WITH
+
+````text
+Produce this week's Literature Deep Dive issue for Amy (addressed as Mermaid Queen), covering the previous Mon–Sun. Work only in /workspace/amy-digest and keep it completely separate from Patrick's Neurodynamics Digest (/workspace/newsletter and Patrick's repo are read-only; never touch Patrick's repo, unsuffixed inbox address or routines). brief.md is the authority and docs/PROCESS.md is the procedure; also read preferences.md and check archive/items.jsonl, sent-log.md and catchup-log.jsonl so nothing already featured is repeated. All scripts live in buildtools/ (never create or use build/ or out/ folders: the box wipes them). Keep usage efficient.
+1. B sweep: `python3 pipeline/fetch_candidates.py --start <Mon> --end <Sun>`, then `python3 pipeline/chatter.py --date <Sun> --top 10 --discover`.
+2. A pass: targeted web search for gaps, in Amy's priority order: CV/ML for species interactions; multimodal AI and interaction networks; bioacoustics/PAM; coral reefs; behaviour classification (lower weight); transferable CV/ML; all environments equally; emerging tools; climate/human impacts and ecosystem services; restoration/NbS; big papers from the wider field.
+3. Merge and dedupe (DOI, else title), open and verify every item against its real source (never invent papers, numbers or links; say when something couldn't be verified), and record found_by A/B/AB in each weekly item's arch dict.
+3b. Catch-up: pick exactly 5 must-read papers from roughly the last 10 years for the final Catch-up section per brief.md and docs/PROCESS.md §11. Rotate areas (a themed week about monthly), allow at most one pre-2016 paper, run `python3 buildtools/catchup_check.py <doi or title>` until every pick prints ok, verify each, and add SINCE THEN / READING LEVEL / CODE/DATA (omit CODE/DATA if none). They aren't counted in A/B/AB.
+4. Write the next issue: copy the newest issue-<nnn>/content.py (or buildtools/content_template.py) to issue-<nnn>/content.py and set NUM, D and the dates BEFORE rendering, then run `python3 buildtools/render.py issue-<nnn>/content.py` (full HTML, compact HTML under 80KB, plain text). Light ocean Nudibranchi style with the regular sections (explainer; Datasets, tools and code, which is ALWAYS included, with one "Quiet week. Nothing new verified this week." line if empty, and is the home section for new tool, code and dataset releases; critiques/nulls; policy & ocean news; conferences/training; funding), Catch-up always last. Keep the weekly part a little leaner so the compact email stays under 80KB. Add a lab corner only for the QMUL <SUPERVISOR_1>/<SUPERVISOR_2> lab or Amy's own work, and only when key. No neuroscience or psychedelic content. The only mailto is <BOT_INBOX_ALIAS>. Also set EMAIL_HIGHLIGHTS in content.py: the one-paragraph email summary of the highlights, including the Catch-up picks and key deadlines.
+5. Run `python3 buildtools/check_issue.py issue-<nnn>/issue-<nnn>-compact.html issue-<nnn>/issue-<nnn>.html issue-<nnn>/issue-<nnn>.txt` and fix everything until it passes.
+6. Bookkeeping in one run: `python3 buildtools/build_records.py issue-<nnn> <Monday YYYY-MM-DD> --note "<what each method supplied, notable single-method finds, items excluded and why, chatter>"` as a dry run, then again with --write (archive rows deduped, ab/<Sunday>/provenance.json, 5 catch-up-log lines, sent-log block "email NOT yet sent"). Then `python3 buildtools/email_body.py issue-<nnn>` to write issue-<nnn>/email-body.txt.
+7. Publish: copy issue-<nnn>/issue-<nnn>.html to site/issues/<nnn>.html, add its line below <!-- ISSUES (newest first) --> in site/index.html, rebuild with `python3 buildtools/build_archive_site.py` and publish with `buildtools/publish.sh "Issue NNN"` (AMY_GITHUB_TOKEN from env only, never printed; never touch the user-state branch). Confirm the live issue and archive return 200 before emailing.
+8. Amy asked (3 Nov 2026) for issues to be SENT AUTOMATICALLY, without a draft card. Always copy the full issue HTML into the bot's attachments/ folder as literature-deep-dive-<nnn>.html. First check the inbox's sent mail and sent-log.md so the same issue is never sent twice. Then send exactly one email from <BOT_INBOX_ALIAS> to <READER_EMAIL> only (no other recipients), not marked unsolicited, with the subject and plain-text body exactly as in issue-<nnn>/email-body.txt and that HTML attached. Then run `python3 buildtools/build_records.py --set-status <nnn> "published to the web/archive <D Mon YYYY ~HH:MM> GMT, commit <hash> (live 200 verified); email SENT <D Mon YYYY ~HH:MM> GMT from <BOT_INBOX_ALIAS> to <READER_EMAIL>"`. If the send tool isn't available or the send fails, do NOT raise a draft card: set the status to "published to the web/archive <…>; email NOT yet sent (<reason>; subject and body in issue-<nnn>/email-body.txt)". The "Literature Deep Dive send retry" routine then retries hourly 08:00–12:00 and falls back to a card only after the last try.
+9. Add a dated line to the brief's change log only if the brief changed.
+Then post a short note to Amy in this Grok Bot chat: issue number, live link, a one-line summary of highlights, item count, A/B/AB counts, sections left out this week and why, any earlier issue still unsent, and whether the email went out (if not, say it will retry hourly until noon); remind her to check junk if it's missing. Mention usage only if this run used about twice the baseline or more. In the first issue of each month, ask her for 2–3 essential papers for Catch-up (log any she gives in catchup-log.jsonl with known: true). If the build, check or publish fails, tell her what failed instead of sending a partial issue.
+````
+
+#### 2. Literature Deep Dive send retry (id literature-deep-dive-send-retry): in step 3 REPLACE
+"with subject "Literature Deep Dive #<n>: <hook>" and the same plain-text body format as previous issues (greeting "Hi Mermaid Queen! 🐠", dates covered, browser link to issues/<nnn>.html, one-paragraph highlights, emoji section list, archive link, "Reply to this email to change the mix.", "— Nudibranchi 🐚"),"
+WITH
+"with the subject and plain-text body exactly as saved in issue-<nnn>/email-body.txt (if that file is missing, write it first with `python3 buildtools/email_body.py issue-<nnn>`),"
+and REPLACE "Then mark it SENT in sent-log.md with the time" WITH "Then mark it SENT with `python3 buildtools/build_records.py --set-status <nnn> "<existing published text>; email SENT <D Mon YYYY ~HH:MM> GMT on retry from <BOT_INBOX_ALIAS> to <READER_EMAIL>"`".
+
+#### 3. Literature Deep Dive email requests (id literature-deep-dive-email-requests): path fixes only
+REPLACE "archive/preferences.md" WITH "preferences.md"; REPLACE "run build/build_archive_site.py and push with build/publish.sh" WITH "run buildtools/build_archive_site.py and push with buildtools/publish.sh".
+
+#### 4. Literature Deep Dive process sync (id literature-deep-dive-process-sync): path fixes only
+REPLACE "run build/check_issue.py" WITH "run buildtools/check_issue.py"; "rebuild with build/build_archive_site.py and publish with build/publish.sh" WITH "rebuild with buildtools/build_archive_site.py and publish with buildtools/publish.sh".
 
 ---
 

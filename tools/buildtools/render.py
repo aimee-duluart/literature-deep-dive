@@ -136,5 +136,11 @@ def load(path):
     spec = importlib.util.spec_from_file_location("content", path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 if __name__ == "__main__":
     C = load(sys.argv[1])
+    # Overwrite guard (6 Dec 2026, from upstream's /tmp template-path fix): never write into another issue's folder.
+    for out in (C.OUT_FULL, C.OUT_COMPACT, C.OUT_TXT):
+        m = re.search(r"/issue-(\d{3}|NNN)/", out)
+        if m and m.group(1) != str(C.NUM):
+            sys.exit(f"refusing to write {out}: NUM is {C.NUM!r} but the path is issue-{m.group(1)}/ (fix D / OUT_* first)")
+        os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     for out, txt in ((C.OUT_FULL, build_html(C)), (C.OUT_COMPACT, build_html(C, compact=True)), (C.OUT_TXT, build_txt(C))):
         open(out, "w", encoding="utf-8").write(txt); print(f"{out}: {len(txt.encode('utf-8'))/1024:.1f} KB")

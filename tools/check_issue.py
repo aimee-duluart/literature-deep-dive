@@ -2,13 +2,19 @@
 """Pre-send checks for a built Literature Deep Dive issue (ported from the Neurodynamics Digest's check_issue.py, retuned for Amy).
 Checks: compact size limit, no CJK text, no neuroscience/psychedelic content, only the +deepdive contact address,
 no Neurodynamics/Patrick/Mochi mix-ups, light ocean palette (no dark page backgrounds), Nudibranchi sign-off,
-and from Issue 004 on: a 'Catch-up' section that is the LAST section, with 5 items (ported from Patrick's 9 Nov 2026 check).
+from Issue 004 on: a 'Catch-up' section that is the LAST section, with 5 items (ported from Patrick's 9 Nov 2026 check);
+from Issue 007 on: a 'Datasets, tools and code' section in every issue (a one-line quiet note is fine); and every section title
+must have an archive tab in site/archive/index.html (section-name drift check). Both added 6 Dec 2026 from upstream a6ebcdc.
 Usage: python3 buildtools/check_issue.py issue-003/issue-003-compact.html [issue-003/issue-003.html issue-003/issue-003.txt]"""
 import re, sys, os
 MAIL = "<BOT_INBOX_ALIAS>"
 OK_TEXT = {"<READER_EMAIL>"}  # Amy's own address may be named in text ("Replies from ..."), never as a mailto
 NEURO = re.compile(r"\b(psychedel\w*|psilocybin|ayahuasca|mescaline|LSD|DMT|ketamine|neuroscien\w*|fMRI|EEG|hippocamp\w*|cortical|neurotransmit\w*|telencephal\w*)\b", re.I)
 CATCHUP_FROM = 4  # Catch-up starts with Issue 004 (Issues 001-003 predate it)
+DATASETS_FROM = 7  # Datasets, tools and code is always included from Issue 007 (6 Dec 2026)
+DATASETS = "Datasets, tools and code"
+_IDX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site", "archive", "index.html")
+ARCHIVE_TABS = open(_IDX, encoding="utf-8").read() if os.path.exists(_IDX) else None
 MIXUP = re.compile(r"Neurodynamics|Mochi|Patrick|Pattricksk", re.I)
 bad = 0
 for f in sys.argv[1:]:
@@ -38,5 +44,11 @@ for f in sys.argv[1:]:
                 k = tail.count("SINCE THEN") if not f.endswith("compact.html") else tail[:tail.find("data-section", 30) if tail.find("data-section", 30) > 0 else len(tail)].count("&bull; <a")
                 if k != 5: msgs.append(f"Catch-up has {k} items (expected exactly 5)")
         elif f.endswith(".txt") and "CATCH-UP" not in s: msgs.append("missing 'Catch-up' in plain text")
+    if f.endswith(".html"):
+        unknown = [t for t in dict.fromkeys(re.findall(r'data-section="([^"]+)"', s)) if ARCHIVE_TABS is not None and f'"{t}"' not in ARCHIVE_TABS]
+        if unknown: msgs.append("section title(s) with no archive tab in site/archive/index.html SECTIONS: " + ", ".join(unknown))
+    if n and int(n.group(1)) >= DATASETS_FROM:
+        if f.endswith(".html") and f'data-section="{DATASETS}"' not in s: msgs.append(f"missing '{DATASETS}' section (always included; use a one-line quiet note)")
+        elif f.endswith(".txt") and DATASETS.upper() not in s: msgs.append(f"missing '{DATASETS}' in plain text")
     print(f"{f}: {kb:.1f} KB", "OK" if not msgs else "; ".join(msgs)); bad += len(msgs)
 sys.exit(1 if bad else 0)

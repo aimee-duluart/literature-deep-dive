@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Archive rows (+ catch-up log lines) for an issue, from issue-<nnn>/content.py and issue-<nnn>/research/meta.json.
-Rebuilt 23 Nov 2026 to match the Issue 004 row schema. Usage: python3 buildtools/archive_items.py issue-005 2026-11-23 [--write]"""
+Rebuilt 23 Nov 2026 to match the Issue 004 row schema. Usage: python3 buildtools/archive_items.py issue-005 2026-11-23 [--write]
+Since 6 Dec 2026 the weekly run uses build_records.py (archive rows + provenance + catch-up log + sent-log in one idempotent run),
+which calls main() here with write=False. --write still works and now skips rows already present (DOI, else title)."""
 import sys, os, re, json, html, importlib.util
+sys.dont_write_bytecode = True  # never leave __pycache__ in issue folders
 ROOT = "/workspace/amy-digest"
 def strip(s): return html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"\[\[(.+?)\|(.+?)\]\]", r"\1", s or ""))).strip()
 def sents(s, n=2): p = re.split(r"(?<=[.!?])\s+", strip(s)); return " ".join(p[:n])
@@ -43,11 +46,15 @@ def main(folder, date, write):
                 clog.append(dict(date=date, doi=doi, title=title, year=yr, interest_area=r["interest_area"], issue=num))
             r.update(a)
             rows.append(r)
-    if write:
+    if write:  # 6 Dec 2026: dedupe by DOI, else title, so an accidental second --write adds nothing (prefer build_records.py)
+        def fresh(path, rs):
+            ex = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()] if os.path.exists(path) else []
+            dois = {(e.get("doi") or "").lower() for e in ex if e.get("doi")}; tl = {re.sub(r"\s+", " ", (e.get("title") or "").strip().lower()) for e in ex}
+            return [r for r in rs if not ((r.get("doi") and r["doi"].lower() in dois) or re.sub(r"\s+", " ", (r.get("title") or "").strip().lower()) in tl)]
         with open(os.path.join(ROOT, "archive/items.jsonl"), "a", encoding="utf-8") as f:
-            for r in rows: f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            for r in fresh(os.path.join(ROOT, "archive/items.jsonl"), rows): f.write(json.dumps(r, ensure_ascii=False) + "\n")
         with open(os.path.join(ROOT, "catchup-log.jsonl"), "a", encoding="utf-8") as f:
-            for r in clog: f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            for r in fresh(os.path.join(ROOT, "catchup-log.jsonl"), clog): f.write(json.dumps(r, ensure_ascii=False) + "\n")
     return rows, clog
 def strip_keep(s): return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
 if __name__ == "__main__":

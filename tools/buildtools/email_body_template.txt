@@ -1,0 +1,22 @@
+From: <BOT_INBOX_ALIAS>
+To: <READER_EMAIL>
+Attachment: <BOT_ATTACHMENTS_DIR>/literature-deep-dive-<nnn>.html
+Subject: Literature Deep Dive #<n>: <two or three highlights, comma-separated>
+
+Hi Mermaid Queen! 🐠
+
+Your Literature Deep Dive #<n> is here, covering <D>–<D Mon YYYY>. Every item was checked against its DOI, preprint server or organiser page, and the issue says where I could only read the abstract.
+
+Read the full issue in your browser: https://aimee-duluart.github.io/literature-deep-dive/issues/<nnn>.html
+
+The full styled issue is also attached (open the HTML file).
+
+<One paragraph of highlights: the headline act, the best two or three other finds, the explainer topic, this week's 🐢 Catch-up picks (first author + year + one-word topic each), and any deadline worth acting on. A touch of sass now and then.>
+
+In this issue: <emoji + short section name, joined with " · ", in issue order, ending 🐢 Catch-up>
+
+Everything is also in your archive: https://aimee-duluart.github.io/literature-deep-dive/archive/
+
+Reply to this email to change the mix.
+
+— Nudibranchi 🐚
