@@ -16,7 +16,7 @@ SECTIONS = {
  "Policy and ocean news": ("🏛️", "#2e5f75", "#e2eff4"),
  "Conferences, workshops, events and training": ("🎟️", "#a1366f", "#fbe5f1"),
  "Funding radar": ("💰", "#735f00", "#faf2cc"),
- "Lab corner": ("🔬", "#0f6b5a", "#dcf5ee"),
+ "Lab corner": ("🐚", "#ad3d66", "#fde6ee"),
  "Catch-up": ("🐢", "#8a4a1c", "#fbeadb"),
 }
 def icon(title): return SECTIONS[title]

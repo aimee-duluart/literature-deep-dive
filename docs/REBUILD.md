@@ -692,7 +692,7 @@ Both are currently empty (`[]`). A shortlist row uses the same fields as an item
 6. 🏛️ **Policy and ocean news**: short pointers.
 7. 🎟️ **Conferences, workshops, events and training**, with verified dates and deadlines.
 8. 💰 **Funding radar**: grants, travel and small research grants for a UK 2nd-year PhD, plus early-career fellowships to plan for. Mainly UK/EU, with notable US/Australia ones. Say when something is unverified.
-9. **Lab corner** (only when something very key comes out of her lab, `<SUPERVISOR_1>` / `<SUPERVISOR_2>`, or her own work). The brief styles it 🐚 `#ad3d66`; the code currently renders it as 🔬 `#0f6b5a`.
+9. **Lab corner** (only when something very key comes out of her lab, `<SUPERVISOR_1>` / `<SUPERVISOR_2>`, or her own work). Styled 🐚 `#ad3d66` on tint `#fde6ee`, as in the brief (`section_icons.py` aligned on 7 Dec 2026, when Issue 007 first used the section).
 10. 🐢 **Catch-up: ALWAYS the last section** (from Issue 004 on).
 
 **Section titles are fixed strings.** The archive tabs, relevance and `#sNN` links key on the exact `section` text, so use the titles above exactly (they are the keys of `section_icons.py` and the archive `SECTIONS` arrays; `check_issue.py` fails any section without an archive tab).
@@ -1003,7 +1003,7 @@ After any data change, run `build_archive_site.py` and `publish.sh`. Never reply
 | 15 | **Shortlist JSON not rebuilt** | rebuilt `build_archive_site.py` doesn't regenerate `site/archive/shortlist.json` | currently both files are empty; when a row lands, write `shortlist.json` (a JSON array of rows with `id`, `added_date`, `status` and the derived fields) or extend the builder |
 | 16 | **check_issue false positives** | e.g. "EEG", "cortical", "LSD" or the word "Patrick" in a legitimate item | rephrase; never weaken the rule for neuro/psychedelic content |
 | 17 | **Usage limits** | runs are capped by credit | keep issues efficient; mention usage only if a run used about 2× the baseline |
-| 18 | **Lab corner icon mismatch** | the brief says 🐚 `#ad3d66`, the code renders 🔬 `#0f6b5a` | cosmetic; align `section_icons.py` with the brief if desired |
+| 18 | **Lab corner icon mismatch** (fixed 7 Dec 2026) | the brief said 🐚 `#ad3d66` while the code rendered 🔬 `#0f6b5a` | `section_icons.py` now matches the brief; the archive tab already did |
 | 19 | **Sent-log out of date** | the 005 header still says "NOT yet sent" | after any human-approved send, edit the header STATUS |
 | 20 | **Prompt path drift** | routine prompts still name `build/…`, `issue-003/content.py` as the template, and `archive/preferences.md` (the file is `preferences.md`); the 29 Nov compat `build/` copy is **gone** from the box (6 Dec), so `build/…` commands now fail | read as `buildtools/…`, the latest issue's `content.py` and `preferences.md`; paste the prompt edits in Appendix A.5 |
 | 21 | **Section-name drift** (upstream 21.5) | an off-list section title gets no archive tab, relevance boost or anchor | fixed titles (§8.3); `render.py` raises `KeyError` for titles missing from `section_icons.py`; `check_issue.py` fails titles missing from the archive `SECTIONS` array |
