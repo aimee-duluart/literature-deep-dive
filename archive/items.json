@@ -17209,5 +17209,2414 @@
    0.144,
    0.1
   ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "The headline act",
+  "title": "PrimateBench: A Multi-Species Video Benchmark for Fine-Grained Primate Behavior Understanding",
+  "digest_headline": "PrimateBench: one video benchmark, seven primate species, 39 behaviours including social interactions",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": null,
+  "url": "https://arxiv.org/abs/2612.16410",
+  "item_type": "preprint",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "spatiotemporal action detection",
+   "multi-animal tracking",
+   "multi-label classification",
+   "cross-species transfer"
+  ],
+  "topics": [
+   "behaviour benchmark",
+   "social interaction",
+   "long-tailed labels"
+  ],
+  "summary": "Most animal-behaviour benchmarks cover one species, so nobody knows whether a model has learned “grooming” or just “what this macaque looks like while grooming”. PrimateBench covers rhesus macaques, slow lorises, capuchins, gorillas, mandrills, ring-tailed lemurs and chimpanzees, with dense per-individual boxes, tracks and 39 action categories labelled by primate researchers: over 10 h of video, 1.16 million boxes and 7,803 behaviour segments.",
+  "caveats": "Preprint. All footage comes from four zoos and a sanctuary (32 recording sites, mostly fixed GoPros and surveillance cameras), so it's far cleaner than a turbid reef or a wild forest. “Social interaction” is a behaviour label on individuals, not a who-did-what-to-whom pair label.",
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Terrestrial"
+  ],
+  "modalities": [
+   "Video / imagery"
+  ],
+  "tasks": [
+   "Behaviour classification",
+   "Tracking",
+   "Interaction inference"
+  ],
+  "study_type": "Benchmark",
+  "taxa": [
+   "Primates"
+  ],
+  "relevance": 3,
+  "found_by": "AB",
+  "issue_url": "../issues/008.html#s01",
+  "id": "008-0230",
+  "modality_groups": [
+   "Video / imagery"
+  ],
+  "method_groups": [
+   "Classification / recognition",
+   "Object detection / segmentation",
+   "Tracking / pose",
+   "Datasets / benchmarks / tools"
+  ],
+  "pub_status": "Preprint",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0230.html",
+  "similar": [
+   "002-0034",
+   "004-0106",
+   "005-0160",
+   "004-0102",
+   "008-0262",
+   "008-0260"
+  ],
+  "similar_w": [
+   0.132,
+   0.123,
+   0.119,
+   0.118,
+   0.101,
+   0.081
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "The headline act",
+  "title": "ICYMI: cleaner wrasse meets client, and the computer spots the cleaning (Sci Rep, June 2026).",
+  "digest_headline": "ICYMI: cleaner wrasse meets client, and the computer spots the cleaning (Sci Rep, June 2026)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.1038/s41598-026-56200-6",
+  "url": "https://doi.org/10.1038/s41598-026-56200-6",
+  "item_type": "paper",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "DeepLabCut",
+   "pose estimation",
+   "rule-based classification"
+  ],
+  "topics": [
+   "cleaning mutualism",
+   "cleaner wrasse",
+   "interaction detection"
+  ],
+  "summary": "Oliveira, Garcia & Paula tracked Labroides dimidiatus and a powder blue tang together with DeepLabCut in a 3-D lab tank, then classified cleaning interactions from the tracks with 90% accuracy. About 15% of non-interactions were false positives, but flagging the 25% of footage with interactions cut manual annotation by 75%.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Coral reef",
+   "Marine"
+  ],
+  "modalities": [
+   "Video / imagery"
+  ],
+  "tasks": [
+   "Interaction inference",
+   "Tracking"
+  ],
+  "study_type": "Methods / tool",
+  "taxa": [
+   "Fish"
+  ],
+  "relevance": 3,
+  "found_by": "A",
+  "issue_url": "../issues/008.html#s01",
+  "id": "008-0231",
+  "modality_groups": [
+   "Video / imagery"
+  ],
+  "method_groups": [
+   "Classification / recognition",
+   "Object detection / segmentation",
+   "Tracking / pose"
+  ],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0231.html",
+  "similar": [
+   "005-0137",
+   "002-0032",
+   "005-0160",
+   "008-0240",
+   "008-0262",
+   "002-0034"
+  ],
+  "similar_w": [
+   0.3,
+   0.222,
+   0.187,
+   0.132,
+   0.121,
+   0.105
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Multimodal AI and interaction networks",
+  "title": "Indigenous knowledge plus association networks to grade rocky reefs (Ecol Indic, Jan 2027 issue).",
+  "digest_headline": "Indigenous knowledge plus association networks to grade rocky reefs (Ecol Indic, Jan 2027 issue)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.1016/j.ecolind.2026.115955",
+  "url": "https://doi.org/10.1016/j.ecolind.2026.115955",
+  "item_type": "paper",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "association networks",
+   "Indigenous knowledge",
+   "field surveys"
+  ],
+  "topics": [
+   "ecosystem condition",
+   "rocky reefs",
+   "mātauranga Māori",
+   "restoration planning"
+  ],
+  "summary": "Blain … Lyver used Pare Hauraki mātauranga to set baselines and pick six culturally significant reefs, then built association networks among habitat formers, grazers and drivers. The lower quartile of light (PAR) explained 45% of variation among site networks: turbid shallow reefs had simpler networks dominated by positive associations, clearer deeper ones more complex networks with stronger negative links (urchins vs kelp).",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Marine"
+  ],
+  "tasks": [
+   "Interaction inference",
+   "Monitoring"
+  ],
+  "study_type": "Empirical / field",
+  "taxa": [
+   "Algae",
+   "Invertebrates",
+   "Fish"
+  ],
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s02",
+  "relevance": 3,
+  "id": "008-0232",
+  "modality_groups": [],
+  "method_groups": [
+   "Network analysis",
+   "Field monitoring / survey"
+  ],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0232.html",
+  "similar": [
+   "002-0032",
+   "006-0179",
+   "002-0064",
+   "003-0076",
+   "008-0248",
+   "003-0100"
+  ],
+  "similar_w": [
+   0.095,
+   0.09,
+   0.085,
+   0.082,
+   0.078,
+   0.077
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Bioacoustics and PAM",
+  "title": "An occupancy model that asks how much, how long and when, not just whether (bioRxiv, 10 Dec).",
+  "digest_headline": "An occupancy model that asks how much, how long and when, not just whether (bioRxiv, 10 Dec)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.64898/2026.12.07.772046",
+  "url": "https://doi.org/10.64898/2026.12.07.772046",
+  "item_type": "preprint",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "multiscale occupancy models",
+   "vocal activity rate"
+  ],
+  "topics": [
+   "use intensity",
+   "group size",
+   "habitat selection"
+  ],
+  "summary": "Beatty … Wood built a temporal multiscale occupancy model for social, mobile species that uses continuous PAM to estimate the frequency, duration and timing of site use, with vocal activity rate as a possible proxy for group size. In a bird and a mammal case study, use intensity tracked management-relevant habitat, and vocal activity rose with observed group size.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Terrestrial"
+  ],
+  "modalities": [
+   "Acoustics"
+  ],
+  "tasks": [
+   "Monitoring"
+  ],
+  "study_type": "Methods / statistics",
+  "taxa": [
+   "Birds",
+   "Mammals"
+  ],
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s03",
+  "relevance": 3,
+  "id": "008-0233",
+  "modality_groups": [
+   "Acoustics"
+  ],
+  "method_groups": [
+   "Statistical / ecological modelling"
+  ],
+  "pub_status": "Preprint",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0233.html",
+  "similar": [
+   "004-0102",
+   "004-0123",
+   "002-0031",
+   "004-0104",
+   "005-0140",
+   "007-0227"
+  ],
+  "similar_w": [
+   0.127,
+   0.125,
+   0.111,
+   0.102,
+   0.093,
+   0.088
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Bioacoustics and PAM",
+  "title": "Killer whale calls classified by fusing three views of the sound (Sci Rep, 10 Dec).",
+  "digest_headline": "Killer whale calls classified by fusing three views of the sound (Sci Rep, 10 Dec)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.1038/s41598-026-82563-x",
+  "url": "https://doi.org/10.1038/s41598-026-82563-x",
+  "item_type": "paper",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "multi-branch networks",
+   "wavelet scattering",
+   "attention gating",
+   "graph fusion"
+  ],
+  "topics": [
+   "killer whale vocalisations",
+   "feature fusion"
+  ],
+  "summary": "Raza … Ejaz combine Mel-spectrograms, wavelet scattering features and raw waveforms with attention gating and graph fusion: 95.2% accuracy (macro-F1 0.918) on 2,425 recordings in six recording categories, and 91.9% when trained on augmented data and tested on untouched originals. The authors themselves stress clear experimental protocols; check how the splits avoid same-encounter leakage before trusting the numbers.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Marine"
+  ],
+  "modalities": [
+   "Acoustics"
+  ],
+  "tasks": [
+   "Classification"
+  ],
+  "study_type": "Methods / tool",
+  "taxa": [
+   "Marine mammals"
+  ],
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s03",
+  "relevance": 3,
+  "id": "008-0234",
+  "modality_groups": [
+   "Acoustics"
+  ],
+  "method_groups": [
+   "Network analysis"
+  ],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0234.html",
+  "similar": [
+   "004-0121",
+   "003-0086",
+   "001-0002",
+   "003-0073",
+   "003-0068",
+   "004-0135"
+  ],
+  "similar_w": [
+   0.086,
+   0.078,
+   0.073,
+   0.071,
+   0.07,
+   0.068
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Coral reef ecology and conservation",
+  "title": "Beyond hard coral cover: a review of coral recovery and reassembly",
+  "digest_headline": "Beyond hard coral cover: coral returning and communities reassembling rarely happen together",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.3354/meps15306",
+  "url": "https://doi.org/10.3354/meps15306",
+  "item_type": "paper",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "meta-analysis",
+   "community similarity"
+  ],
+  "topics": [
+   "coral recovery",
+   "community reassembly",
+   "disturbance",
+   "definitions"
+  ],
+  "summary": "A meta-analysis of what “recovery” actually meant across studies of reefs after major disturbance (data from 1963–2023). Getting back to 100% of pre-disturbance coral cover (“coral return”) happened in 33% of samples, community reassembly in only 9.6%, and both together in just 6.15%.",
+  "caveats": "Built from what papers reported, so it inherits their inconsistent definitions (that's partly the point). Reassembly was judged from community similarity as each source article reported it.",
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Coral reef",
+   "Marine"
+  ],
+  "tasks": [
+   "Monitoring"
+  ],
+  "study_type": "Review",
+  "taxa": [
+   "Corals"
+  ],
+  "relevance": 2,
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s04",
+  "id": "008-0235",
+  "modality_groups": [],
+  "method_groups": [],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0235.html",
+  "similar": [
+   "002-0041",
+   "003-0082",
+   "005-0148",
+   "001-0022",
+   "006-0174",
+   "003-0100"
+  ],
+  "similar_w": [
+   0.134,
+   0.107,
+   0.097,
+   0.087,
+   0.086,
+   0.083
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Coral reef ecology and conservation",
+  "title": "Parasites make parrotfish graze less and pick more fights (Oecologia, 10 Dec).",
+  "digest_headline": "Parasites make parrotfish graze less and pick more fights (Oecologia, 10 Dec)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.1007/s00442-026-06022-0",
+  "url": "https://doi.org/10.1007/s00442-026-06022-0",
+  "item_type": "paper",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "focal follows",
+   "GPS tracking",
+   "video"
+  ],
+  "topics": [
+   "Black Spot Syndrome",
+   "parrotfish",
+   "aggression",
+   "herbivory",
+   "parasitism"
+  ],
+  "summary": "Manning, Poslednik & Johnson combined GPS tracks with video focal follows in Bonaire: the worst Black Spot Syndrome cases went with 105% more aggressive conspecific interactions and 27% less foraging, which predicts about a third less reef surface cleared by Scarus taeniopterus. Correlative, but it's interaction rates read off video, which is your thesis.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Coral reef",
+   "Marine"
+  ],
+  "modalities": [
+   "Video / imagery"
+  ],
+  "tasks": [
+   "Behaviour classification",
+   "Interaction inference"
+  ],
+  "study_type": "Empirical / field",
+  "taxa": [
+   "Fish"
+  ],
+  "relevance": 2,
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s04",
+  "id": "008-0236",
+  "modality_groups": [
+   "Video / imagery"
+  ],
+  "method_groups": [
+   "Tracking / pose"
+  ],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0236.html",
+  "similar": [
+   "007-0202",
+   "004-0103",
+   "008-0231",
+   "007-0208",
+   "008-0247",
+   "002-0034"
+  ],
+  "similar_w": [
+   0.094,
+   0.087,
+   0.083,
+   0.076,
+   0.075,
+   0.065
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Coral reef ecology and conservation",
+  "title": "Fewer sharks, more overlap: red bass and grey reef sharks share space differently where sharks were fished (Mar Biol, 10 Dec).",
+  "digest_headline": "Fewer sharks, more overlap: red bass and grey reef sharks share space differently where sharks were fished (Mar Biol, 10 Dec)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.1007/s00227-026-04997-1",
+  "url": "https://doi.org/10.1007/s00227-026-04997-1",
+  "item_type": "paper",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "acoustic telemetry",
+   "kernel utilisation distributions"
+  ],
+  "topics": [
+   "mesopredators",
+   "spatial partitioning",
+   "shark depletion",
+   "no-take reserves"
+  ],
+  "summary": "Dehne … Meekan used 2007–2016 acoustic telemetry at the Rowley Shoals and Scott Reefs (Western Australia). Core areas overlapped by under 20% at the Rowley Shoals but over 60% at Scott Reefs, where adult reef sharks have been depleted.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Coral reef",
+   "Marine"
+  ],
+  "modalities": [
+   "Biologging"
+  ],
+  "tasks": [
+   "Interaction inference",
+   "Tracking"
+  ],
+  "study_type": "Empirical / field",
+  "taxa": [
+   "Sharks",
+   "Fish"
+  ],
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s04",
+  "relevance": 3,
+  "id": "008-0237",
+  "modality_groups": [
+   "Biologging"
+  ],
+  "method_groups": [
+   "Statistical / ecological modelling",
+   "Acoustic analysis"
+  ],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0237.html",
+  "similar": [
+   "006-0174",
+   "005-0138",
+   "007-0208",
+   "003-0100",
+   "003-0076",
+   "005-0162"
+  ],
+  "similar_w": [
+   0.113,
+   0.095,
+   0.085,
+   0.062,
+   0.06,
+   0.052
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Coral reef ecology and conservation",
+  "title": "Oaxaca's 2023–24 bleaching: about three-quarters of the coral died (Rev Biol Trop, 8 Dec).",
+  "digest_headline": "Oaxaca's 2023–24 bleaching: about three-quarters of the coral died (Rev Biol Trop, 8 Dec)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.15517/re5akz21",
+  "url": "https://doi.org/10.15517/re5akz21",
+  "item_type": "paper",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "photo quadrats",
+   "video clips",
+   "ordination"
+  ],
+  "topics": [
+   "2023–24 bleaching",
+   "Oaxaca",
+   "trophic groups"
+  ],
+  "summary": "Sánchez-Rodríguez … Benítez-Villalobos monitored seven Mexican Pacific sites with 780 photo quadrats and 780 five-second video clips: coral mortality averaged 74.6% by mid-2024, with pigmented cover ≤2% at the worst sites. Fish trophic groups shifted too, and the most disturbed reefs were the ones with more human activity.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Coral reef",
+   "Marine"
+  ],
+  "modalities": [
+   "Video / imagery"
+  ],
+  "tasks": [
+   "Monitoring"
+  ],
+  "study_type": "Empirical / field",
+  "taxa": [
+   "Corals",
+   "Fish"
+  ],
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s04",
+  "relevance": 3,
+  "id": "008-0238",
+  "modality_groups": [
+   "Video / imagery"
+  ],
+  "method_groups": [
+   "Foundation / multimodal models",
+   "Statistical / ecological modelling"
+  ],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0238.html",
+  "similar": [
+   "006-0174",
+   "002-0041",
+   "005-0146",
+   "007-0217",
+   "007-0202",
+   "008-0261"
+  ],
+  "similar_w": [
+   0.142,
+   0.112,
+   0.1,
+   0.089,
+   0.089,
+   0.088
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Coral reef ecology and conservation",
+  "title": "ICYMI, now in print: 44% of assessed reef-building corals are threatened (Nature, 10 Dec issue; online 15 Oct).",
+  "digest_headline": "ICYMI, now in print: 44% of assessed reef-building corals are threatened (Nature, 10 Dec issue; online 15 Oct)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.1038/s41586-026-11263-3",
+  "url": "https://doi.org/10.1038/s41586-026-11263-3",
+  "item_type": "paper",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "IUCN Red List",
+   "thermal-stress projections",
+   "trait-based vulnerability"
+  ],
+  "topics": [
+   "extinction risk",
+   "reef-building corals",
+   "bleaching"
+  ],
+  "summary": "Obura, Polidoro … reassessed 892 species; of 774 with enough data, 340 (44%) are threatened, mostly because of projected thermal stress, and the Red List Index is falling faster than for any other fully assessed group. The assessment predates the 2023–25 bleaching event.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Coral reef",
+   "Marine"
+  ],
+  "tasks": [
+   "Monitoring"
+  ],
+  "study_type": "Assessment",
+  "taxa": [
+   "Corals"
+  ],
+  "found_by": "AB",
+  "issue_url": "../issues/008.html#s04",
+  "relevance": 3,
+  "id": "008-0239",
+  "modality_groups": [],
+  "method_groups": [
+   "Remote sensing / drones"
+  ],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0239.html",
+  "similar": [
+   "001-0008",
+   "004-0119",
+   "003-0074",
+   "002-0050",
+   "005-0145",
+   "006-0171"
+  ],
+  "similar_w": [
+   0.215,
+   0.101,
+   0.093,
+   0.082,
+   0.08,
+   0.079
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Behaviour classification",
+  "title": "Vision-language models draft pose keypoints about as well as a single human annotator (arXiv, 8 Dec).",
+  "digest_headline": "Vision-language models draft pose keypoints about as well as a single human annotator (arXiv, 8 Dec)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": null,
+  "url": "https://arxiv.org/abs/2612.13460",
+  "item_type": "preprint",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "vision-language models",
+   "DeepLabCut",
+   "SLEAP",
+   "human-in-the-loop"
+  ],
+  "topics": [
+   "keypoint annotation",
+   "zero-shot labelling",
+   "Keypoint Draft"
+  ],
+  "summary": "Kawakita benchmarked 13 general-purpose VLMs on three datasets (interacting lab mice, mouse locomotion, wild mammals). The best matched individual human annotators, their self-reported confidence flagged uncertain points under occlusion, and DeepLabCut models trained on unedited VLM labels performed on par with human-trained ones for locomotion.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Terrestrial"
+  ],
+  "modalities": [
+   "Video / imagery"
+  ],
+  "tasks": [
+   "Pose estimation",
+   "Behaviour classification"
+  ],
+  "study_type": "Evaluation",
+  "taxa": [
+   "Mammals"
+  ],
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s05",
+  "relevance": 2,
+  "id": "008-0240",
+  "modality_groups": [
+   "Video / imagery"
+  ],
+  "method_groups": [
+   "Tracking / pose",
+   "Foundation / multimodal models"
+  ],
+  "pub_status": "Preprint",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0240.html",
+  "similar": [
+   "005-0160",
+   "008-0247",
+   "008-0231",
+   "004-0102",
+   "001-0011",
+   "002-0034"
+  ],
+  "similar_w": [
+   0.181,
+   0.137,
+   0.132,
+   0.13,
+   0.122,
+   0.116
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Transferable CV/ML advances",
+  "title": "Frozen DINOv3 + SAM 3 do re-ID prep with a few hundred labels (arXiv, 9 Dec).",
+  "digest_headline": "Frozen DINOv3 + SAM 3 do re-ID prep with a few hundred labels (arXiv, 9 Dec)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": null,
+  "url": "https://arxiv.org/abs/2612.14262",
+  "item_type": "preprint",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "DINOv3",
+   "SAM 3",
+   "linear probing",
+   "background masking"
+  ],
+  "topics": [
+   "wildlife re-ID",
+   "viewpoint classification",
+   "label efficiency"
+  ],
+  "summary": "Upadhyay … Stewart embed each animal with a frozen DINOv3 (optionally masked by SAM 3) and fit only a lightweight CPU classifier for viewpoint and “usable for matching” labels. Across 8 species and 13 settings they reach within 0.03 macro-F1 of full-data performance with 66–1,560 annotations, and need fewer labels than fine-tuned CNNs in 10 of 13 settings.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Terrestrial",
+   "Marine"
+  ],
+  "modalities": [
+   "Video / imagery"
+  ],
+  "tasks": [
+   "Classification",
+   "Re-identification"
+  ],
+  "study_type": "Methods / tool",
+  "taxa": [
+   "Mammals",
+   "Multiple taxa"
+  ],
+  "relevance": 2,
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s06",
+  "id": "008-0241",
+  "modality_groups": [
+   "Video / imagery"
+  ],
+  "method_groups": [
+   "Classification / recognition",
+   "Foundation / multimodal models"
+  ],
+  "pub_status": "Preprint",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0241.html",
+  "similar": [
+   "006-0175",
+   "005-0147",
+   "003-0078",
+   "001-0002",
+   "001-0021",
+   "008-0259"
+  ],
+  "similar_w": [
+   0.199,
+   0.187,
+   0.139,
+   0.11,
+   0.104,
+   0.088
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Transferable CV/ML advances",
+  "title": "A counting agent: an MLLM supervises a specialist counter and fixes its mistakes (arXiv, 8 Dec).",
+  "digest_headline": "A counting agent: an MLLM supervises a specialist counter and fixes its mistakes (arXiv, 8 Dec)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": null,
+  "url": "https://arxiv.org/abs/2612.13047",
+  "item_type": "preprint",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "multimodal LLM agents",
+   "open-world counting"
+  ],
+  "topics": [
+   "text-guided counting",
+   "self-correction"
+  ],
+  "summary": "Amini-Naieni & Kajić let a multimodal LLM choose prompts, thresholds and image enhancement for an open-world counter, then diagnose and edit its boxes. It beat the counter alone on six benchmarks.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "modalities": [
+   "Video / imagery"
+  ],
+  "tasks": [
+   "Counting",
+   "Species detection"
+  ],
+  "study_type": "Methods / tool",
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s06",
+  "relevance": 2,
+  "id": "008-0242",
+  "modality_groups": [
+   "Video / imagery"
+  ],
+  "method_groups": [
+   "Foundation / multimodal models"
+  ],
+  "pub_status": "Preprint",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0242.html",
+  "similar": [
+   "004-0115",
+   "002-0052",
+   "003-0089",
+   "008-0259",
+   "003-0077",
+   "007-0206"
+  ],
+  "similar_w": [
+   0.114,
+   0.114,
+   0.107,
+   0.098,
+   0.095,
+   0.083
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Climate, human impacts and ecosystem services",
+  "title": "The contribution of animal pollinators to world crops",
+  "digest_headline": "Animal pollinators boost nearly 90% of crops and account for 13.4% of world crop production",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.1038/s41586-026-11389-4",
+  "url": "https://doi.org/10.1038/s41586-026-11389-4",
+  "item_type": "paper",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "meta-analysis",
+   "exclusion experiments"
+  ],
+  "topics": [
+   "pollination",
+   "ecosystem services",
+   "food security",
+   "regional crops"
+  ],
+  "summary": "The plant–pollinator interaction, priced at global scale. A meta-analysis of 893 studies from 80 countries covering 436 crops (182 global, 254 regional), 55 managed pollinator species and 1,041 flower-visiting taxa.",
+  "caveats": "A meta-analysis inherits its studies' designs (many are pollinator-exclusion experiments, which give upper-bound dependence), and the geographic coverage of studies is uneven.",
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Terrestrial"
+  ],
+  "tasks": [
+   "Interaction inference"
+  ],
+  "study_type": "Meta-analysis",
+  "taxa": [
+   "Insects",
+   "Plants"
+  ],
+  "relevance": 2,
+  "found_by": "AB",
+  "issue_url": "../issues/008.html#s07",
+  "id": "008-0243",
+  "modality_groups": [],
+  "method_groups": [],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0243.html",
+  "similar": [
+   "008-0249",
+   "006-0165",
+   "005-0136",
+   "005-0161",
+   "006-0190",
+   "001-0022"
+  ],
+  "similar_w": [
+   0.119,
+   0.106,
+   0.103,
+   0.101,
+   0.099,
+   0.096
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Wider field: big papers",
+  "title": "Biodiversity hotspots redrawn from data: 49 instead of 36 (Sci Adv, 11 Dec).",
+  "digest_headline": "Biodiversity hotspots redrawn from data: 49 instead of 36 (Sci Adv, 11 Dec)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.1126/sciadv.aeg8389",
+  "url": "https://doi.org/10.1126/sciadv.aeg8389",
+  "item_type": "paper",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "irreplaceability",
+   "connectivity",
+   "cost-effectiveness"
+  ],
+  "topics": [
+   "biodiversity hotspots",
+   "conservation prioritisation",
+   "Kunming-Montreal GBF"
+  ],
+  "summary": "Liu, Lindenmayer, Chapman, Garber … rebuilt the hotspot map from 110,028 rare vascular plant species plus connectivity and cost. They recovered all 36 classic hotspots, revised 21 boundaries and added 13; the 49 cover 27.6% of land but hold 85% of rare plants and over 91% of threatened terrestrial vertebrates.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Terrestrial"
+  ],
+  "study_type": "Modelling",
+  "taxa": [
+   "Plants",
+   "Multiple taxa"
+  ],
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s08",
+  "relevance": 1,
+  "id": "008-0244",
+  "modality_groups": [],
+  "method_groups": [],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0244.html",
+  "similar": [
+   "002-0057",
+   "004-0110",
+   "005-0143",
+   "007-0226",
+   "008-0263",
+   "004-0107"
+  ],
+  "similar_w": [
+   0.127,
+   0.104,
+   0.085,
+   0.066,
+   0.066,
+   0.064
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Datasets, tools and code",
+  "title": "Code for a 19-architecture bioacoustics benchmark: no one model wins (Goethe Univ. repository, 8 Dec).",
+  "digest_headline": "Code for a 19-architecture bioacoustics benchmark: no one model wins (Goethe Univ. repository, 8 Dec)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.25716/gude.0n5s-f3sw",
+  "url": "https://doi.org/10.25716/gude.0n5s-f3sw",
+  "item_type": "code",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "YOLO",
+   "RT-DETR",
+   "AST",
+   "BirdNET",
+   "CNN-LSTM"
+  ],
+  "topics": [
+   "architecture benchmark",
+   "bioacoustics",
+   "scale penalty"
+  ],
+  "summary": "Schneider's deposit accompanies a benchmark of CNNs, CNN-LSTMs, transformers (AST, SwinV2), BirdNET and object detectors on nocturnal birds, lemurs, callitrichids and manatees. Detectors worked best for discrete calls (YOLO26 best mean rank, ~2% average gap to the best), CNN-LSTMs added nothing, and bigger models within a family did worse.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Terrestrial",
+   "Marine"
+  ],
+  "modalities": [
+   "Acoustics"
+  ],
+  "tasks": [
+   "Classification"
+  ],
+  "study_type": "Benchmark",
+  "taxa": [
+   "Birds",
+   "Primates",
+   "Marine mammals"
+  ],
+  "relevance": 2,
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s10",
+  "id": "008-0245",
+  "modality_groups": [
+   "Acoustics"
+  ],
+  "method_groups": [
+   "Classification / recognition",
+   "Object detection / segmentation",
+   "Datasets / benchmarks / tools",
+   "Acoustic analysis"
+  ],
+  "pub_status": "",
+  "zotero": false,
+  "venue_clean": "",
+  "detail_url": "item/008-0245.html",
+  "similar": [
+   "004-0135",
+   "007-0228",
+   "007-0214",
+   "007-0229",
+   "008-0230",
+   "004-0115"
+  ],
+  "similar_w": [
+   0.095,
+   0.079,
+   0.076,
+   0.074,
+   0.07,
+   0.068
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Datasets, tools and code",
+  "title": "BiggerGeoSound: 1.47 million recordings paired with overhead imagery (arXiv, 8 Dec).",
+  "digest_headline": "BiggerGeoSound: 1.47 million recordings paired with overhead imagery (arXiv, 8 Dec)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": null,
+  "url": "https://arxiv.org/abs/2612.13078",
+  "item_type": "dataset",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "contrastive learning",
+   "Vision Transformer",
+   "cross-view retrieval"
+  ],
+  "topics": [
+   "soundscape mapping",
+   "BiggerGeoSound",
+   "geographic bias"
+  ],
+  "summary": "Kampa … Oswald release more than 14,000 h of audio (mostly animal sounds) for sound-to-satellite geo-localisation, continent-aware metrics that expose geographic bias, and Spectrum4Geo, a single ViT that aligns spectrograms and imagery. Code, weights and metadata are on GitHub.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Terrestrial"
+  ],
+  "modalities": [
+   "Acoustics",
+   "Remote sensing",
+   "Multimodal"
+  ],
+  "tasks": [
+   "Geo-localisation",
+   "Monitoring"
+  ],
+  "study_type": "Dataset",
+  "taxa": [
+   "Multiple taxa"
+  ],
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s10",
+  "relevance": 2,
+  "id": "008-0246",
+  "modality_groups": [
+   "Acoustics",
+   "Remote sensing",
+   "Multimodal"
+  ],
+  "method_groups": [
+   "Acoustic analysis"
+  ],
+  "pub_status": "",
+  "zotero": false,
+  "venue_clean": "",
+  "detail_url": "item/008-0246.html",
+  "similar": [
+   "006-0191",
+   "007-0195",
+   "008-0259",
+   "006-0180",
+   "003-0089",
+   "005-0139"
+  ],
+  "similar_w": [
+   0.152,
+   0.142,
+   0.092,
+   0.09,
+   0.081,
+   0.079
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Datasets, tools and code",
+  "title": "MOLA + bl-toolkit: label synced video, sensors and GPS, with the model helping (bioRxiv, 11 Dec).",
+  "digest_headline": "MOLA + bl-toolkit: label synced video, sensors and GPS, with the model helping (bioRxiv, 11 Dec)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.64898/2026.12.09.772408",
+  "url": "https://doi.org/10.64898/2026.12.09.772408",
+  "item_type": "code",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "human-in-the-loop labelling",
+   "active retrieval",
+   "label QC"
+  ],
+  "topics": [
+   "MOLA",
+   "bl-toolkit",
+   "annotation software"
+  ],
+  "summary": "Otsuka … Maekawa's open-source annotator puts multi-camera video, bio-logger signals, labels and GPS on one timeline. The backend predicts labels from what you've done so far, retrieves likely examples of rare behaviours and flags inconsistent labels.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Terrestrial",
+   "Marine"
+  ],
+  "modalities": [
+   "Biologging",
+   "Video / imagery",
+   "Multimodal"
+  ],
+  "tasks": [
+   "Behaviour classification"
+  ],
+  "study_type": "Methods / tool",
+  "taxa": [
+   "Birds",
+   "Mammals",
+   "Primates"
+  ],
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s10",
+  "relevance": 2,
+  "id": "008-0247",
+  "modality_groups": [
+   "Biologging",
+   "Video / imagery",
+   "Multimodal"
+  ],
+  "method_groups": [],
+  "pub_status": "",
+  "zotero": false,
+  "venue_clean": "",
+  "detail_url": "item/008-0247.html",
+  "similar": [
+   "008-0240",
+   "006-0165",
+   "004-0123",
+   "004-0115",
+   "005-0154",
+   "007-0208"
+  ],
+  "similar_w": [
+   0.137,
+   0.122,
+   0.107,
+   0.104,
+   0.1,
+   0.099
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Datasets, tools and code",
+  "title": "1,315 aphid–parasitoid–hyperparasitoid associations from 44 farm sites, open (Zenodo, 11 Dec).",
+  "digest_headline": "1,315 aphid–parasitoid–hyperparasitoid associations from 44 farm sites, open (Zenodo, 11 Dec)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.5281/zenodo.25092183",
+  "url": "https://doi.org/10.5281/zenodo.25092183",
+  "item_type": "dataset",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "field sampling",
+   "network data"
+  ],
+  "topics": [
+   "host–parasitoid networks",
+   "aphids",
+   "field margins",
+   "CC BY 4.0"
+  ],
+  "summary": "Tougeron's harmonised networks span Belgium, Czechia, France and Germany, with field-margin treatments, landscape summaries and an HTML explorer. A clean, ready-made interaction network for testing link-prediction ideas.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Terrestrial"
+  ],
+  "tasks": [
+   "Interaction inference"
+  ],
+  "study_type": "Dataset",
+  "taxa": [
+   "Insects"
+  ],
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s10",
+  "relevance": 2,
+  "id": "008-0248",
+  "modality_groups": [],
+  "method_groups": [
+   "Network analysis",
+   "Field monitoring / survey"
+  ],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0248.html",
+  "similar": [
+   "001-0003",
+   "008-0260",
+   "006-0190",
+   "006-0168",
+   "003-0076",
+   "008-0232"
+  ],
+  "similar_w": [
+   0.134,
+   0.091,
+   0.089,
+   0.08,
+   0.079,
+   0.078
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Datasets, tools and code",
+  "title": "A global inventory of AI-ready pollinator datasets: lots of honey bees, few flower visits (Insects, 9 Dec).",
+  "digest_headline": "A global inventory of AI-ready pollinator datasets: lots of honey bees, few flower visits (Insects, 9 Dec)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.3390/insects17121288",
+  "url": "https://doi.org/10.3390/insects17121288",
+  "item_type": "dataset",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "scoping review",
+   "PRISMA-ScR"
+  ],
+  "topics": [
+   "AI-ready datasets",
+   "pollinators",
+   "flower visits",
+   "data gaps"
+  ],
+  "summary": "Rahimi & Jung found 104 dataset families with a persistent identifier, half centred on honey bees; only 18 recorded flower visits and none targeted nocturnal pollinators. A shopping list if you ever want plant–pollinator interaction training data.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Terrestrial"
+  ],
+  "modalities": [
+   "Video / imagery",
+   "Acoustics"
+  ],
+  "tasks": [
+   "Species detection"
+  ],
+  "study_type": "Review",
+  "taxa": [
+   "Insects"
+  ],
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s10",
+  "relevance": 2,
+  "id": "008-0249",
+  "modality_groups": [
+   "Video / imagery",
+   "Acoustics"
+  ],
+  "method_groups": [
+   "Datasets / benchmarks / tools"
+  ],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0249.html",
+  "similar": [
+   "008-0251",
+   "005-0161",
+   "006-0165",
+   "008-0243",
+   "003-0091",
+   "007-0212"
+  ],
+  "similar_w": [
+   0.257,
+   0.171,
+   0.162,
+   0.119,
+   0.07,
+   0.059
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Critiques and nulls",
+  "title": "Chimps react to camera traps far more than gorillas, and it takes about 11 months to wear off (Am J Primatol, Dec).",
+  "digest_headline": "Chimps react to camera traps far more than gorillas, and it takes about 11 months to wear off (Am J Primatol, Dec)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.1002/ajp.70232",
+  "url": "https://doi.org/10.1002/ajp.70232",
+  "item_type": "paper",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "camera traps",
+   "behavioural coding"
+  ],
+  "topics": [
+   "observer effects",
+   "habituation",
+   "neophilia",
+   "study design"
+  ],
+  "summary": "Aubry coded reactions in 213 gorilla and 248 chimpanzee videos collected over 5 years in a Gabon sanctuary. Chimpanzees reacted more (mostly curiosity), and reactivity faded after roughly 11 months, leading to a recommended habituation period of 8–11 months.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Terrestrial"
+  ],
+  "modalities": [
+   "Video / imagery"
+  ],
+  "tasks": [
+   "Behaviour classification"
+  ],
+  "study_type": "Empirical / field",
+  "taxa": [
+   "Primates"
+  ],
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s11",
+  "relevance": 2,
+  "id": "008-0250",
+  "modality_groups": [
+   "Video / imagery"
+  ],
+  "method_groups": [
+   "Field monitoring / survey"
+  ],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0250.html",
+  "similar": [
+   "007-0222",
+   "008-0256",
+   "003-0092",
+   "008-0230",
+   "001-0013",
+   "004-0132"
+  ],
+  "similar_w": [
+   0.11,
+   0.105,
+   0.101,
+   0.076,
+   0.074,
+   0.069
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Critiques and nulls",
+  "title": "Korea paid for ~690,000 labelled bee images, and almost nobody can use them (J Ecol Environ, 10 Dec).",
+  "digest_headline": "Korea paid for ~690,000 labelled bee images, and almost nobody can use them (J Ecol Environ, 10 Dec)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.5141/jee.26.065",
+  "url": "https://doi.org/10.5141/jee.26.065",
+  "item_type": "review",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "data audit"
+  ],
+  "topics": [
+   "data access",
+   "FAIR data",
+   "national datasets",
+   "pollinators"
+  ],
+  "summary": "Rahimi & Jung found three national pollinator dataset families (312,000, 274,216 and 104,590 labelled images/frames), none with a DOI, all behind applications, two restricted to Korean nationals; at least nine studies that generated their own data hadn't deposited it. No wild bees, hoverflies or field butterflies.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Terrestrial"
+  ],
+  "modalities": [
+   "Video / imagery"
+  ],
+  "study_type": "Review",
+  "taxa": [
+   "Insects"
+  ],
+  "found_by": "B",
+  "issue_url": "../issues/008.html#s11",
+  "relevance": 2,
+  "id": "008-0251",
+  "modality_groups": [
+   "Video / imagery"
+  ],
+  "method_groups": [
+   "Datasets / benchmarks / tools"
+  ],
+  "pub_status": "",
+  "zotero": false,
+  "venue_clean": "",
+  "detail_url": "item/008-0251.html",
+  "similar": [
+   "008-0249",
+   "006-0165",
+   "008-0243",
+   "005-0161",
+   "005-0151",
+   "006-0185"
+  ],
+  "similar_w": [
+   0.257,
+   0.083,
+   0.077,
+   0.069,
+   0.062,
+   0.058
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Policy and ocean news",
+  "title": "High Seas Treaty: India and Benin join just before the 12 Dec cut-off for COP1.",
+  "digest_headline": "High Seas Treaty: India and Benin join just before the 12 Dec cut-off for COP1",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": null,
+  "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en",
+  "item_type": "news",
+  "modality": "none",
+  "populations": [],
+  "methods": [],
+  "topics": [
+   "BBNJ",
+   "High Seas Treaty",
+   "COP1",
+   "ratification"
+  ],
+  "summary": "The UN Treaty Collection lists India's ratification on 4 Dec (with declarations on its continental shelf and dispute settlement) and Benin's accession on 9 Dec. Both should count as Parties when COP1 opens in New York on 11 Jan 2027 (runs to 22 Jan).",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Marine",
+   "Deep sea"
+  ],
+  "found_by": "A",
+  "issue_url": "../issues/008.html#s12",
+  "relevance": 1,
+  "id": "008-0252",
+  "modality_groups": [],
+  "method_groups": [],
+  "pub_status": "",
+  "zotero": false,
+  "venue_clean": "",
+  "detail_url": "item/008-0252.html",
+  "similar": [
+   "007-0218",
+   "006-0186",
+   "004-0126",
+   "008-0253",
+   "008-0254",
+   "007-0205"
+  ],
+  "similar_w": [
+   0.519,
+   0.47,
+   0.119,
+   0.082,
+   0.073,
+   0.066
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Policy and ocean news",
+  "title": "Deep-sea mining: the ISA promises its negotiating text six weeks before the March Council.",
+  "digest_headline": "Deep-sea mining: the ISA promises its negotiating text six weeks before the March Council",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": null,
+  "url": "https://blueeconomynews.earth/isa-secretary-general-tells-un-general-assembly-deep-sea-mining-legal-roadmap-will-be-available-in-spring/",
+  "item_type": "news",
+  "modality": "none",
+  "populations": [],
+  "methods": [],
+  "topics": [
+   "ISA",
+   "deep-sea mining",
+   "Mining Code"
+  ],
+  "summary": "Reporting on Secretary-General Leticia Carvalho's address to the UN General Assembly, Blue Economy News says the advance text of the exploitation regulations will be out at least six weeks before the March 2027 Council, and an updated roadmap a month before. She also offered to share data with the BBNJ COP.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Deep sea",
+   "Marine"
+  ],
+  "found_by": "A",
+  "issue_url": "../issues/008.html#s12",
+  "relevance": 1,
+  "id": "008-0253",
+  "modality_groups": [],
+  "method_groups": [],
+  "pub_status": "",
+  "zotero": false,
+  "venue_clean": "",
+  "detail_url": "item/008-0253.html",
+  "similar": [
+   "007-0220",
+   "006-0187",
+   "003-0081",
+   "004-0126",
+   "001-0023",
+   "007-0218"
+  ],
+  "similar_w": [
+   0.27,
+   0.251,
+   0.125,
+   0.118,
+   0.086,
+   0.083
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Policy and ocean news",
+  "title": "A new violet-blue coral, Blastomussa angularis, from 35 m off Lakshadweep.",
+  "digest_headline": "A new violet-blue coral, Blastomussa angularis, from 35 m off Lakshadweep",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": null,
+  "url": "https://www.thescubanews.com/2026/12/13/new-coral-species-lakshadweep/",
+  "item_type": "news",
+  "modality": "none",
+  "populations": [],
+  "methods": [],
+  "topics": [
+   "new species",
+   "Lakshadweep",
+   "mesophotic",
+   "taxonomy"
+  ],
+  "summary": "Announced by India's environment ministry on 8 Dec: Zoological Survey of India divers (Mondal & Raghunathan) found it off Bangaram Island, the genus's first record in Lakshadweep; the description is reported to be in the Journal of the MBA UK. From a news report; I haven't seen the paper.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Coral reef",
+   "Marine"
+  ],
+  "taxa": [
+   "Corals"
+  ],
+  "found_by": "A",
+  "issue_url": "../issues/008.html#s12",
+  "relevance": 1,
+  "id": "008-0254",
+  "modality_groups": [],
+  "method_groups": [],
+  "pub_status": "",
+  "zotero": false,
+  "venue_clean": "",
+  "detail_url": "item/008-0254.html",
+  "similar": [
+   "003-0075",
+   "002-0054",
+   "003-0096",
+   "007-0204",
+   "004-0112",
+   "007-0201"
+  ],
+  "similar_w": [
+   0.11,
+   0.104,
+   0.1,
+   0.085,
+   0.079,
+   0.076
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Conferences, workshops, events and training",
+  "title": "Acoustics'27, Brussels, 21–25 Jun 2027: a Computational Bioacoustics session. Abstracts until 25 Jan.",
+  "digest_headline": "Acoustics'27, Brussels, 21–25 Jun 2027: a Computational Bioacoustics session. Abstracts until 25 Jan",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": null,
+  "url": "https://www.auditory.org/mhonarc/2026/msg00401.html",
+  "item_type": "event",
+  "modality": "none",
+  "populations": [],
+  "methods": [],
+  "topics": [
+   "Acoustics'27",
+   "computational bioacoustics",
+   "Brussels",
+   "abstracts"
+  ],
+  "summary": "Organised by Vincent Lostanlen, Dan Stowell and Randall Ali. Abstract-only is fine, with optional proceedings papers.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "realms": [
+   "Marine",
+   "Terrestrial"
+  ],
+  "modalities": [
+   "Acoustics"
+  ],
+  "found_by": "A",
+  "issue_url": "../issues/008.html#s13",
+  "relevance": 1,
+  "id": "008-0255",
+  "modality_groups": [
+   "Acoustics"
+  ],
+  "method_groups": [
+   "Acoustic analysis"
+  ],
+  "pub_status": "",
+  "zotero": false,
+  "venue_clean": "",
+  "detail_url": "item/008-0255.html",
+  "similar": [
+   "003-0099",
+   "005-0156",
+   "007-0222",
+   "008-0256",
+   "002-0060",
+   "004-0128"
+  ],
+  "similar_w": [
+   0.177,
+   0.145,
+   0.14,
+   0.131,
+   0.115,
+   0.09
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Conferences, workshops, events and training",
+  "title": "Last call (not new): Camera Traps, AI & Ecology (Fribourg + online, 21–22 Jan) takes 1-page abstracts until Fri 18 Dec.",
+  "digest_headline": "Last call (not new): Camera Traps, AI & Ecology (Fribourg + online, 21–22 Jan) takes 1-page abstracts until Fri 18 Dec",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": null,
+  "url": "https://camtrapai.github.io/",
+  "item_type": "event",
+  "modality": "none",
+  "populations": [],
+  "methods": [],
+  "topics": [
+   "Camera Traps AI and Ecology",
+   "workshop",
+   "abstracts",
+   "reminder"
+  ],
+  "summary": "Video behaviour recognition, tracking and underwater cameras are all in scope. Abstract talks are limited.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "modalities": [
+   "Video / imagery"
+  ],
+  "found_by": "A",
+  "issue_url": "../issues/008.html#s13",
+  "relevance": 1,
+  "id": "008-0256",
+  "modality_groups": [
+   "Video / imagery"
+  ],
+  "method_groups": [
+   "Field monitoring / survey"
+  ],
+  "pub_status": "",
+  "zotero": false,
+  "venue_clean": "",
+  "detail_url": "item/008-0256.html",
+  "similar": [
+   "007-0222",
+   "003-0092",
+   "004-0128",
+   "004-0132",
+   "002-0060",
+   "008-0255"
+  ],
+  "similar_w": [
+   0.75,
+   0.436,
+   0.385,
+   0.137,
+   0.134,
+   0.131
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Funding radar",
+  "title": "BES Training & Travel grants: round 1 opens 12 Jan and closes 26 Jan (up to £500).",
+  "digest_headline": "BES Training & Travel grants: round 1 opens 12 Jan and closes 26 Jan (up to £500)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": null,
+  "url": "https://www.britishecologicalsociety.org/content/training-and-travel-grants/",
+  "item_type": "funding",
+  "modality": "none",
+  "populations": [],
+  "methods": [],
+  "topics": [
+   "BES",
+   "training and travel grant",
+   "PhD"
+  ],
+  "summary": "For BES-member PhD students presenting at a meeting or doing a field/analysis course from late January to late May (so not Acoustics'27, which needs the next round). Awarded by lottery among eligible applications, with low-carbon travel prioritised.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "found_by": "A",
+  "issue_url": "../issues/008.html#s14",
+  "relevance": 1,
+  "id": "008-0257",
+  "modality_groups": [],
+  "method_groups": [],
+  "pub_status": "",
+  "zotero": false,
+  "venue_clean": "",
+  "detail_url": "item/008-0257.html",
+  "similar": [
+   "001-0030",
+   "007-0224",
+   "008-0258",
+   "004-0130",
+   "002-0063",
+   "001-0027"
+  ],
+  "similar_w": [
+   0.396,
+   0.253,
+   0.21,
+   0.19,
+   0.172,
+   0.169
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Funding radar",
+  "title": "Reminders (not new): SEB travel grant closes Thu 31 Dec; FSBI travel grant next closes 1 Mar.",
+  "digest_headline": "Reminders (not new): SEB travel grant closes Thu 31 Dec; FSBI travel grant next closes 1 Mar",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": null,
+  "url": "https://www.sebiology.org/grants/apply-for-funding.html",
+  "item_type": "funding",
+  "modality": "none",
+  "populations": [],
+  "methods": [],
+  "topics": [
+   "SEB",
+   "FSBI",
+   "travel grants",
+   "reminder"
+  ],
+  "summary": "SEB / Company of Biologists travel grant: up to £800, members only. FSBI: up to £1,500, members only, applications at least 3 months before travel, so 1 Mar fits a June conference like Acoustics'27.",
+  "caveats": null,
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "found_by": "A",
+  "issue_url": "../issues/008.html#s14",
+  "relevance": 1,
+  "id": "008-0258",
+  "modality_groups": [],
+  "method_groups": [],
+  "pub_status": "",
+  "zotero": false,
+  "venue_clean": "",
+  "detail_url": "item/008-0258.html",
+  "similar": [
+   "007-0224",
+   "001-0027",
+   "006-0189",
+   "004-0130",
+   "001-0028",
+   "001-0030"
+  ],
+  "similar_w": [
+   0.525,
+   0.496,
+   0.443,
+   0.424,
+   0.263,
+   0.214
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Catch-up",
+  "title": "A computer vision for animal ecology",
+  "digest_headline": "A computer vision for animal ecology",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.1111/1365-2656.12780",
+  "url": "https://doi.org/10.1111/1365-2656.12780",
+  "item_type": "paper",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "computer vision",
+   "image analysis"
+  ],
+  "topics": [
+   "ecological computer vision",
+   "automation",
+   "primer"
+  ],
+  "summary": "A primer on ecological computer vision for ecologists, built on a review of 187 applications, sorted into three jobs: description (what's in the image), counting and identity (which individual). It closes with recommendations for how ecologists and computer scientists should work together.",
+  "caveats": "Written right at the deep-learning transition, so the tool lists have aged. Behaviour and interactions barely feature, which is the gap your thesis sits in.",
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "catchup": true,
+  "since_then": "Besson et al. (2022) laid out how sensors plus CV could make community-level monitoring fully automated. doi:10.1111/ele.14123 (https://doi.org/10.1111/ele.14123)",
+  "reading_level": "Skim the abstract",
+  "interest_area": "Transferable CV/ML: CV in ecology",
+  "realms": [
+   "Terrestrial",
+   "Marine",
+   "Freshwater"
+  ],
+  "modalities": [
+   "Video / imagery"
+  ],
+  "tasks": [
+   "Species detection",
+   "Counting",
+   "Re-identification"
+  ],
+  "study_type": "Review",
+  "taxa": [
+   "Multiple taxa"
+  ],
+  "issue_url": "../issues/008.html#s15",
+  "relevance": 1,
+  "id": "008-0259",
+  "modality_groups": [
+   "Video / imagery"
+  ],
+  "method_groups": [],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0259.html",
+  "similar": [
+   "005-0151",
+   "007-0195",
+   "003-0077",
+   "006-0191",
+   "008-0263",
+   "003-0101"
+  ],
+  "similar_w": [
+   0.229,
+   0.179,
+   0.139,
+   0.13,
+   0.106,
+   0.104
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Catch-up",
+  "title": "A roadmap towards predicting species interaction networks (across space and time)",
+  "digest_headline": "A roadmap towards predicting species interaction networks (across space and time)",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.1098/rstb.2021.0063",
+  "url": "https://doi.org/10.1098/rstb.2021.0063",
+  "item_type": "paper",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "neural networks",
+   "link prediction"
+  ],
+  "topics": [
+   "interaction networks",
+   "false negatives",
+   "spatiotemporal prediction"
+  ],
+  "summary": "Interactions vary in space and time, and it's hard to tell a true “these two never interact” from “nobody saw them interact”. The authors show, as a proof of concept, that a simple neural network predicts interactions accurately from limited data, then lay out a roadmap and a primer of methods for spatially and temporally explicit network prediction.",
+  "caveats": "A roadmap with a toy demonstration, not a validated method. The data it imagines (interaction records) are exactly what's scarce.",
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "catchup": true,
+  "since_then": "Strydom et al. (2022) reconstructed a food web for a new region by transferring a known network's structure through phylogeny. doi:10.1111/2041-210X.13835 (https://doi.org/10.1111/2041-210X.13835)",
+  "reading_level": "Read the methods",
+  "interest_area": "Multimodal AI and interaction networks: network prediction",
+  "realms": [
+   "Terrestrial",
+   "Marine",
+   "Freshwater"
+  ],
+  "tasks": [
+   "Interaction inference",
+   "Prediction"
+  ],
+  "study_type": "Perspective / roadmap",
+  "taxa": [
+   "Multiple taxa"
+  ],
+  "issue_url": "../issues/008.html#s15",
+  "relevance": 1,
+  "id": "008-0260",
+  "modality_groups": [],
+  "method_groups": [
+   "Network analysis"
+  ],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0260.html",
+  "similar": [
+   "003-0098",
+   "003-0070",
+   "001-0003",
+   "005-0136",
+   "007-0225",
+   "002-0035"
+  ],
+  "similar_w": [
+   0.257,
+   0.169,
+   0.136,
+   0.13,
+   0.106,
+   0.104
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Catch-up",
+  "title": "Towards automated annotation of benthic survey images: variability of human experts and operational modes of automation",
+  "digest_headline": "Towards automated annotation of benthic survey images: variability of human experts and operational modes of automation",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.1371/journal.pone.0130312",
+  "url": "https://doi.org/10.1371/journal.pone.0130312",
+  "item_type": "paper",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "point annotation",
+   "inter-annotator agreement",
+   "semi-automated annotation"
+  ],
+  "topics": [
+   "CoralNet",
+   "benthic cover",
+   "human variability"
+  ],
+  "summary": "This week's pre-2016 foundational pick. The team quantified how much six human experts disagree when point-annotating 17 benthic categories on photos from four Pacific reefs: high agreement on coral genera, much lower on algal groups (turf vs crustose coralline algae). Semi-automated annotation, with half the decisions made by the machine, gave cover errors comparable to the human experts; fully automatic annotation was unbiased but noisier. The methods went public as CoralNet.",
+  "caveats": "Pre-deep-learning features, and point annotation for cover, not behaviour. Today's accuracy numbers are far higher.",
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "catchup": true,
+  "since_then": "González-Rivero et al. (2020) showed AI annotation of reef survey images is feasible and cost-effective at monitoring scale. doi:10.3390/rs12030489 (https://doi.org/10.3390/rs12030489)",
+  "reading_level": "Read the methods",
+  "code_data": "CoralNet (https://coralnet.ucsd.edu/)",
+  "interest_area": "Coral reef ecology and conservation: automated image annotation",
+  "realms": [
+   "Coral reef",
+   "Marine"
+  ],
+  "modalities": [
+   "Video / imagery"
+  ],
+  "tasks": [
+   "Classification",
+   "Monitoring"
+  ],
+  "study_type": "Methods / evaluation",
+  "taxa": [
+   "Corals",
+   "Algae"
+  ],
+  "issue_url": "../issues/008.html#s15",
+  "relevance": 1,
+  "id": "008-0261",
+  "modality_groups": [
+   "Video / imagery"
+  ],
+  "method_groups": [],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0261.html",
+  "similar": [
+   "003-0076",
+   "006-0172",
+   "005-0147",
+   "007-0201",
+   "003-0075",
+   "006-0193"
+  ],
+  "similar_w": [
+   0.137,
+   0.134,
+   0.124,
+   0.12,
+   0.096,
+   0.094
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Catch-up",
+  "title": "Quantifying the movement, behaviour and environmental context of group-living animals using drones and computer vision",
+  "digest_headline": "Quantifying the movement, behaviour and environmental context of group-living animals using drones and computer vision",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.1111/1365-2656.13904",
+  "url": "https://doi.org/10.1111/1365-2656.13904",
+  "item_type": "paper",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "drones",
+   "multi-animal tracking",
+   "pose estimation",
+   "photogrammetry"
+  ],
+  "topics": [
+   "collective behaviour",
+   "georeferencing",
+   "3-D landscapes"
+  ],
+  "summary": "A complete pipeline from drone video to behaviour in the wild: detect and track many animals at once, classify species and age-sex class, estimate body posture, and place it all in georeferenced 3-D landscape models (topography, trails), with high spatial and temporal resolution. Worked examples on gelada monkeys and mixed African ungulate herds.",
+  "caveats": "Open terrain and overhead views; occlusion and 3-D reconstruction are much harder underwater. Building the 3-D models needs skill and compute.",
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "catchup": true,
+  "since_then": "The KABR dataset (2024) brought the same drone-video setting to behaviour recognition, with labelled behaviours of Kenyan animals. doi:10.1109/WACVW60836.2024.00011 (https://doi.org/10.1109/WACVW60836.2024.00011)",
+  "reading_level": "Worth a full read",
+  "code_data": "Worked examples (GitHub) (https://github.com/benkoger/overhead-video-worked-examples)",
+  "interest_area": "Behaviour classification, pose and tracking: drones",
+  "realms": [
+   "Terrestrial"
+  ],
+  "modalities": [
+   "Video / imagery",
+   "Remote sensing"
+  ],
+  "tasks": [
+   "Tracking",
+   "Pose estimation",
+   "Behaviour classification"
+  ],
+  "study_type": "Methods / tool",
+  "taxa": [
+   "Primates",
+   "Mammals"
+  ],
+  "issue_url": "../issues/008.html#s15",
+  "relevance": 1,
+  "id": "008-0262",
+  "modality_groups": [
+   "Video / imagery",
+   "Remote sensing"
+  ],
+  "method_groups": [
+   "Tracking / pose",
+   "Remote sensing / drones"
+  ],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0262.html",
+  "similar": [
+   "005-0160",
+   "002-0034",
+   "004-0102",
+   "006-0182",
+   "005-0151",
+   "004-0105"
+  ],
+  "similar_w": [
+   0.185,
+   0.184,
+   0.181,
+   0.154,
+   0.153,
+   0.125
+  ]
+ },
+ {
+  "issue": "008",
+  "issue_date": "2026-12-14",
+  "section": "Catch-up",
+  "title": "Environmental DNA metabarcoding: transforming how we survey animal and plant communities",
+  "digest_headline": "Environmental DNA metabarcoding: transforming how we survey animal and plant communities",
+  "authors": [],
+  "venue": "",
+  "pub_date": "",
+  "doi": "10.1111/mec.14350",
+  "url": "https://doi.org/10.1111/mec.14350",
+  "item_type": "paper",
+  "modality": "none",
+  "populations": [],
+  "methods": [
+   "eDNA metabarcoding",
+   "high-throughput sequencing",
+   "bioinformatics"
+  ],
+  "topics": [
+   "biodiversity survey",
+   "study design",
+   "relative abundance"
+  ],
+  "summary": "The review that taught a generation of ecologists eDNA metabarcoding: sequencing DNA from water, soil or air and matching it to taxa to survey species richness non-invasively across freshwater, marine and terrestrial systems. It covers sample types, primers, library preparation and bioinformatic filtering, and is frank about the hard part, estimating relative abundance.",
+  "caveats": "Says who is there, not what they're doing: no behaviour, no interactions, and abundance is still contested.",
+  "verified": true,
+  "source": "newsletter",
+  "notes": "",
+  "catchup": true,
+  "since_then": "Keck et al. (2022) meta-analysed DNA versus traditional surveys and found both congruence and complementarity. doi:10.1111/mec.16364 (https://doi.org/10.1111/mec.16364)",
+  "reading_level": "Skim the abstract",
+  "interest_area": "Emerging tools: eDNA",
+  "realms": [
+   "Freshwater",
+   "Marine",
+   "Terrestrial"
+  ],
+  "modalities": [
+   "eDNA"
+  ],
+  "tasks": [
+   "Species detection",
+   "Monitoring"
+  ],
+  "study_type": "Review",
+  "taxa": [
+   "Multiple taxa"
+  ],
+  "issue_url": "../issues/008.html#s15",
+  "relevance": 1,
+  "id": "008-0263",
+  "modality_groups": [
+   "eDNA"
+  ],
+  "method_groups": [
+   "Molecular / eDNA",
+   "Field monitoring / survey"
+  ],
+  "pub_status": "Peer reviewed",
+  "zotero": true,
+  "venue_clean": "",
+  "detail_url": "item/008-0263.html",
+  "similar": [
+   "002-0049",
+   "006-0174",
+   "005-0136",
+   "004-0107",
+   "007-0221",
+   "007-0207"
+  ],
+  "similar_w": [
+   0.187,
+   0.15,
+   0.141,
+   0.12,
+   0.116,
+   0.106
+  ]
  }
 ]
